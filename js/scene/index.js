@@ -184,6 +184,9 @@ export function startScene({ hub, state, onSlow }) {
   let pointedProject = null;
   let focusProject = null;
   let focusUntil = 0;
+  let focusWeight = 0;
+  const focusAim = { x: 0, y: 0, distance: 15 };
+  const focusCam = new THREE.Vector3();
 
   function onPointerMove(event) {
     pointer.ndc.set((event.clientX / innerWidth) * 2 - 1, -(event.clientY / innerHeight) * 2 + 1);
@@ -244,8 +247,6 @@ export function startScene({ hub, state, onSlow }) {
   canvas.style.touchAction = 'pan-y';
 
   hub.addEventListener('project-point', (event) => { pointedProject = event.detail; });
-  hub.addEventListener('project-open', (event) => { focusProject = event.detail; focusUntil = Infinity; });
-  hub.addEventListener('project-close', () => { focusUntil = time + 0.4; });
 
   // ----- State that changes every frame
   const quality = { maxDpr: 2, level: 0, samples: 0, total: 0, settle: 40 };
@@ -328,13 +329,20 @@ export function startScene({ hub, state, onSlow }) {
     }
     camPos.y += (0.5 - localSmooth) * 7 * presence(index.experience);
 
+    // Fly to one project when the assistant asks for it.
     const focused = focusProject && time < focusUntil ? projects.items.find((item) => item.id === focusProject) : null;
     if (!focused && focusProject && time >= focusUntil) focusProject = null;
+    focusWeight += ((focused ? 1 : 0) - focusWeight) * (calm ? 1 : Math.min(1, dt * 2.6));
     camera.position.copy(camPos);
     lookAt.set(camPos.x + tangent.x * 4 * travel, camPos.y + tangent.y * 4 * travel, camPos.z - 10);
     if (focused) {
-      tmp.copy(focused.world).sub(camPos).multiplyScalar(0.18);
-      camera.position.add(tmp);
+      const halfH = focusAim.distance * TAN;
+      focusCam.set(focused.world.x - focusAim.x * halfH * camera.aspect, focused.world.y - focusAim.y * halfH, focused.world.z + focusAim.distance);
+    }
+    if (focusWeight > 0.001) {
+      const w = smooth(focusWeight);
+      camera.position.lerp(focusCam, w);
+      lookAt.set(camera.position.x, camera.position.y, camera.position.z - 10);
     }
     camera.lookAt(lookAt);
 
@@ -450,12 +458,17 @@ export function startScene({ hub, state, onSlow }) {
   canvas.addEventListener('webglcontextlost', (event) => { event.preventDefault(); stop(); onSlow?.(); });
 
   state.scene = {
-    focusProject(id, seconds = 6) {
+    // aim: where on screen the project should land, in -1..1 from the centre.
+    focusProject(id, seconds = 6, aim = { x: 0, y: 0 }) {
       focusProject = id;
       focusUntil = time + seconds;
+      focusAim.x = aim.x;
+      focusAim.y = aim.y;
+      focusAim.distance = stackedQuery.matches ? 28 : 20;
       pointedProject = id;
       setTimeout(() => { if (pointedProject === id) pointedProject = null; }, seconds * 1000);
     },
+    clearFocus() { focusUntil = 0; },
     selectSkill(i) { selectSkill(i, false); },
     isRunning: () => running,
     // For automated screenshots: jump straight to a settled state.
