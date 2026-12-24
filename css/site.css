@@ -342,7 +342,8 @@ main { display: block; }
 .project__body ul:not(.chips) { display: grid; gap: 0.35em; }
 .project__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 4px; }
 .project__more { display: none; }
-.project__shot { border-radius: 12px; border: 1px solid var(--line); aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+.project__media { display: block; }
+.project__shot { border-radius: 12px; border: 1px solid var(--line); aspect-ratio: 16 / 10; object-fit: cover; object-position: top; width: 100%; }
 
 /* ---------- Education and contact ---------- */
 
@@ -599,13 +600,14 @@ html.js[data-view="3d"] .skill-group { background: color-mix(in srgb, var(--surf
 
 html.js[data-view="3d"] .projects { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 html.js[data-view="3d"] .project { padding: 14px 16px; gap: 10px; background: color-mix(in srgb, var(--surface-solid) 70%, transparent); }
-html.js[data-view="3d"] .project__body { display: none; }
+html.js[data-view="3d"] .project__body, html.js[data-view="3d"] .project__media { display: none; }
 html.js[data-view="3d"] .project__head { grid-template-columns: 36px minmax(0, 1fr); }
 html.js[data-view="3d"] .glyph { width: 36px; height: 36px; }
 html.js[data-view="3d"] .project h3 { font-size: 1.05rem; }
 html.js[data-view="3d"] .project__line { font-size: 0.9rem; color: var(--muted); }
 html.js[data-view="3d"] .project__more { display: inline-flex; }
 html.js[data-view="3d"] #projectDialog .project__body { display: grid; }
+html.js[data-view="3d"] #projectDialog .project__media { display: block; }
 html.js[data-view="3d"] #projectDialog .project__more { display: none; }
 html.js[data-view="3d"] #projectDialog .project { background: none; padding: 0; }
 html.js[data-view="3d"] #projectDialog .project__line { color: var(--text); font-size: 0.98rem; }

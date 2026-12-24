@@ -346,6 +346,11 @@
                   <p class="project__line">Score a stream of payments and see why each one was flagged.</p>
                 </div>
               </header>
+              <picture class="project__media">
+                <source type="image/avif" srcset="assets/img/project-fraud.avif">
+                <source type="image/webp" srcset="assets/img/project-fraud.webp">
+                <img class="project__shot" src="assets/img/project-fraud.webp" width="960" height="675" alt="Fraud demo showing a stream of scored payments, a threshold slider and a precision and recall curve" loading="lazy" decoding="async">
+              </picture>
               <div class="project__body">
                 <p class="notice">Rebuild of a course project. All transactions are synthetic.</p>
                 <h4>The problem</h4>
@@ -355,13 +360,20 @@
                   <li>In the course project I worked on exploratory analysis, feature engineering and evaluation. It was designed on Databricks and PySpark with a synthetic bank payments dataset.</li>
                   <li>This public version is a rebuild: a PySpark feature pipeline that also runs on a laptop, then logistic regression, random forest and gradient boosting with class weights.</li>
                 </ul>
+                <h4>Results</h4>
+                <p>On the last 15% of days (48,756 payments, 521 of them fraud), gradient boosting reached a PR-AUC of 0.75, with precision 0.89 and recall 0.56 at a threshold chosen on earlier data. Random forest scored 0.74 and logistic regression 0.59.</p>
                 <h4>Stack</h4>
                 <ul class="chips">
                   <li>Python</li>
                   <li>PySpark</li>
                   <li>scikit-learn</li>
+                  <li>JavaScript</li>
                 </ul>
               </div>
+              <p class="project__actions">
+                <a class="btn btn--primary btn--small" href="demos/fraud/">Try the demo<span class="visually-hidden">: Fraud Detection</span></a>
+                <a class="btn btn--ghost btn--small" href="https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/fraud-detection-demo" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>View the code<span class="visually-hidden">: Fraud Detection</span></a>
+              </p>
             </article>
           </li>
           <li>

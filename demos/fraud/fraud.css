@@ -1,0 +1,78 @@
+/* Fraud demo only. */
+
+.field--inline select { min-height: 40px; }
+
+.stream th, .stream td { padding: 8px 5px; }
+.stream tbody tr { cursor: pointer; transition: background-color 0.2s ease; }
+.stream tbody tr:hover { background: color-mix(in srgb, var(--cool) 9%, transparent); }
+.stream tbody tr.is-selected { background: color-mix(in srgb, var(--warm) 13%, transparent); box-shadow: inset 3px 0 0 var(--warm); }
+.stream tbody tr.is-new { animation: arrive 0.5s ease; }
+@keyframes arrive { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.stream td { white-space: nowrap; }
+.row-btn {
+  max-width: 120px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-transform: capitalize;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.stream .pill { font-size: 0.74rem; padding: 2px 8px; }
+
+.score { display: flex; align-items: center; gap: 6px; min-width: 84px; }
+.score__track { position: relative; flex: 1; height: 8px; border-radius: 8px; background: var(--line); overflow: visible; }
+.score__fill { display: block; height: 100%; border-radius: 8px; background: var(--chart-cool); }
+.score__fill.is-flagged { background: var(--chart-warm); }
+.score__mark { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--text); opacity: 0.7; }
+.score__num { width: 2.6em; text-align: right; font-variant-numeric: tabular-nums; font-size: 0.86rem; }
+
+
+#tradeoff { margin: 14px 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#tradeoff .tile { padding: 10px 12px; }
+#tradeoff dd { font-size: 1.6rem; }
+#curve { margin-top: 6px; }
+#curve .line { fill: none; stroke: var(--chart-cool); stroke-width: 2; stroke-linejoin: round; }
+#curve .dot { fill: var(--chart-warm); stroke: var(--surface-solid); stroke-width: 2; }
+#curve .cross { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.why { margin-top: 16px; }
+.card + .card, .why + .card { margin-top: 16px; }
+.why__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-bottom: 4px; }
+.why__head strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 560; }
+.why__meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+.why__list { display: grid; gap: 8px; }
+.why__row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 4.2em; gap: 12px; align-items: center; font-size: 0.92rem; }
+.why__row small { display: block; color: var(--muted); font-size: 0.78rem; }
+.why__bar { position: relative; height: 14px; }
+.why__bar::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--line-strong); }
+.why__bar span { position: absolute; top: 0; height: 100%; border-radius: 4px; min-width: 2px; }
+.why__bar .up { left: 50%; background: var(--chart-warm); border-radius: 0 4px 4px 0; }
+.why__bar .down { right: 50%; background: var(--chart-cool); border-radius: 4px 0 0 4px; }
+.why__num { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.84rem; color: var(--muted); }
+.why__legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 2px; font-size: 0.82rem; color: var(--muted); }
+.why__legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+@media (max-width: 620px) {
+  /* Each payment becomes two lines: what it was, then how it scored. */
+  .stream, .stream tbody { display: block; }
+  .stream thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stream tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 10px 6px; border-bottom: 1px solid var(--line); }
+  .stream tbody td { display: block; padding: 0; border: 0; }
+  .stream .when { display: none; }
+  .stream .cat { grid-column: 1; font-weight: 600; }
+  .stream td.num { grid-column: 2; }
+  .stream .risk { grid-column: 1; align-self: center; }
+  .stream .verdict { grid-column: 2; justify-self: end; }
+  .row-btn { max-width: 100%; min-height: 32px; }
+  #tradeoff { grid-template-columns: minmax(0, 1fr); }
+  .why__row { grid-template-columns: minmax(0, 1fr) 3.6em; }
+  .why__bar { grid-column: 1 / -1; order: 3; }
+}

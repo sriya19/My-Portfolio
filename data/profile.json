@@ -7,7 +7,8 @@
     "shareImageAlt": "Glowing data points forming a connected structure on a deep navy background, with the name Sriya Pothula"
   },
   "config": {
-    "showStoneDash": false
+    "showStoneDash": false,
+    "codeBase": "https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/"
   },
   "person": {
     "name": "Sriya Pothula",
@@ -229,7 +230,8 @@
       "stack": [
         "Python",
         "PySpark",
-        "scikit-learn"
+        "scikit-learn",
+        "JavaScript"
       ],
       "notice": "Rebuild of a course project. All transactions are synthetic.",
       "terms": [
@@ -241,7 +243,20 @@
         "transaction",
         "anomaly",
         "outlier"
-      ]
+      ],
+      "results": "On the last 15% of days (48,756 payments, 521 of them fraud), gradient boosting reached a PR-AUC of 0.75, with precision 0.89 and recall 0.56 at a threshold chosen on earlier data. Random forest scored 0.74 and logistic regression 0.59.",
+      "demo": {
+        "label": "Try the demo",
+        "url": "demos/fraud/"
+      },
+      "code": {
+        "label": "View the code",
+        "url": "https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/fraud-detection-demo"
+      },
+      "image": {
+        "src": "assets/img/project-fraud",
+        "alt": "Fraud demo showing a stream of scored payments, a threshold slider and a precision and recall curve"
+      }
     },
     {
       "id": "ipl",

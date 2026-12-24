@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fraud Detection demo | Sriya Pothula</title>
+  <meta name="description" content="Watch a fraud model score a stream of synthetic payments, move the threshold to trade fraud caught against customers bothered, and see why each payment was flagged.">
+  <link rel="canonical" href="https://sriya19.github.io/My-Portfolio/demos/fraud/">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../shared/demo.css">
+  <link rel="stylesheet" href="fraud.css">
+  <script type="module" src="fraud.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4m0 1h11l-2 4 2 4H6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 19.500h18zM12 10v4.500M12 17v.500"/></symbol>
+  </svg>
+
+  <header class="demo-header">
+    <a class="back" href="../../#projects"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>Sriya Pothula <span>/ Projects</span></a>
+    <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to light theme">
+      <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+      <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+    </button>
+  </header>
+
+  <main class="demo">
+    <p class="kicker">Project demo</p>
+    <h1>Fraud Detection</h1>
+    <p class="lede">A model scores each payment as it arrives. Move the threshold to see the trade between fraud caught and honest customers bothered, then pick any payment to see why it got its score.</p>
+    <p class="notice">Rebuild of a course project. Every customer, merchant and payment is synthetic. The model runs in your browser.</p>
+
+    <noscript><p class="notice">This demo needs JavaScript, because the model runs in your browser.</p></noscript>
+
+    <div class="grid grid--2">
+      <section class="card" aria-labelledby="streamTitle">
+        <h2 id="streamTitle">Live payments</h2>
+        <p class="hint">Held-out payments the model never saw in training. Select one to see why it was scored that way.</p>
+        <div class="toolbar">
+          <button type="button" class="btn btn--primary btn--small" id="playButton">Pause</button>
+          <button type="button" class="btn btn--ghost btn--small" id="stepButton">Next payment</button>
+          <label class="field field--inline"><span class="visually-hidden">Speed</span>
+            <select id="speed" aria-label="Stream speed">
+              <option value="1600">Slow</option>
+              <option value="900" selected>Normal</option>
+              <option value="250">Fast</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="truth" checked> Show what was really fraud</label>
+        </div>
+        <div class="table-wrap">
+          <table class="data stream" role="table" aria-describedby="streamCount">
+            <thead role="rowgroup">
+              <tr role="row"><th scope="col" role="columnheader" class="when">Time</th><th scope="col" role="columnheader">Category</th><th scope="col" role="columnheader" class="num">Amount</th><th scope="col" role="columnheader">Risk score</th><th scope="col" role="columnheader">Decision</th></tr>
+            </thead>
+            <tbody id="streamBody" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <p class="status-line" id="streamCount" role="status"></p>
+      </section>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="thresholdTitle">
+          <h2 id="thresholdTitle">Where to set the threshold</h2>
+          <p class="hint">A payment is flagged when its risk score is at least <strong id="thresholdValue">0.50</strong>.</p>
+          <label class="visually-hidden" for="threshold">Threshold</label>
+          <input type="range" id="threshold" min="0.01" max="0.98" step="0.01" value="0.22">
+          <dl class="tiles" id="tradeoff">
+            <div class="tile"><dt>Fraud caught</dt><dd id="recallValue">0%</dd><small id="recallNote"></small></div>
+            <div class="tile"><dt>Honest customers bothered</dt><dd id="fpValue">0</dd><small id="fpNote"></small></div>
+            <div class="tile"><dt>Flags that are real fraud</dt><dd id="precisionValue">0%</dd><small id="precisionNote"></small></div>
+          </dl>
+          <div class="chart" id="curve" role="img" aria-label="Precision against recall for the model on the test period, with the current threshold marked"></div>
+          <details class="table-view">
+            <summary>Show these numbers as a table</summary>
+            <div class="table-wrap"><table class="data" id="curveTable"></table></div>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <section class="card why" aria-labelledby="whyTitle" aria-live="polite">
+      <h2 id="whyTitle">Why did this payment get its score?</h2>
+      <div id="why"><p class="hint">Select a payment in the stream.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle">How the three models compare</h2>
+      <p class="hint" id="resultsNote"></p>
+      <div class="table-wrap"><table class="data" id="resultsTable"></table></div>
+    </section>
+
+    <div class="notes">
+      <section class="card">
+        <h2>How it works</h2>
+        <ul>
+          <li>A script generates about 325,000 payments for 3,000 made-up customers over 180 days. About 1 in 90 is fraud, arriving in short bursts on a stolen card.</li>
+          <li>A PySpark pipeline builds 16 features for each payment from what was known before it: how the amount compares with the customer's usual, how many payments came in the last hour, whether the merchant is new, and so on.</li>
+          <li>The first 70% of days train the model, the next 15% choose the threshold and the last 15% are the test. Nothing from a later day is used earlier.</li>
+          <li>Logistic regression, random forest and gradient boosting are trained with class weights. Gradient boosting is exported as plain numbers and runs here in JavaScript.</li>
+          <li>The breakdown adds up how far each feature moved the score along the path a payment takes through every tree.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Limits</h2>
+        <ul>
+          <li>The data is synthetic. I could not confirm the reuse terms of the dataset from the original course project, so I generated my own. Real fraud is messier and changes over time.</li>
+          <li>The risk score is not a calibrated probability. In the test period, payments scored between 0.10 and 0.30 turned out to be fraud 39% of the time. Read the score as a ranking.</li>
+          <li>The stream shows 70 fraud payments among 700 so there is something to watch. The trade-off numbers use the whole test period at its true rate.</li>
+          <li>The model misses fraud that looks ordinary: small amounts, hours apart, near home. More data about the device or the merchant would be needed to catch it.</li>
+          <li>This is a rebuild of a course project, not a system that ran in production.</li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="demo-foot">
+      <a class="btn btn--ghost" id="codeLink" href="https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/fraud-detection-demo" target="_blank" rel="noopener">View the code</a>
+      <a class="btn btn--ghost" href="../../#projects">Back to the portfolio</a>
+    </p>
+  </main>
+</body>
+</html>

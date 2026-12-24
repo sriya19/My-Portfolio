@@ -138,7 +138,11 @@ const projectCard = (p) => {
                   <p class="project__line">${esc(p.oneLine)}</p>
                 </div>
               </header>
-              <div class="project__body">
+${p.image ? `              <picture class="project__media">
+                <source type="image/avif" srcset="${esc(p.image.src)}.avif">
+                <source type="image/webp" srcset="${esc(p.image.src)}.webp">
+                <img class="project__shot" src="${esc(p.image.src)}.webp" width="960" height="675" alt="${esc(p.image.alt)}" loading="lazy" decoding="async">
+              </picture>\n` : ''}              <div class="project__body">
 ${p.notice ? `                <p class="notice">${esc(p.notice)}</p>\n` : ''}                <h4>The problem</h4>
                 <p>${esc(p.problem)}</p>
                 <h4>What I did</h4>
