@@ -157,7 +157,8 @@
       "problem": "The team wanted one place to search more than 1,300 public CDC and SAMHSA datasets and ask questions about them, instead of searching each data portal by exact name.",
       "did": [
         "Built with my capstone team: a catalog of 1,300+ datasets split into 14,000+ text chunks.",
-        "Supports keyword search, semantic search and question answering over the dataset descriptions."
+        "Supports keyword search, semantic search and question answering over the dataset descriptions.",
+        "The demo on this site is a small public sample that never sleeps: 344 CDC dataset records with keyword search, search by meaning and a 3D map where similar datasets sit together."
       ],
       "stack": [
         "Python",
@@ -185,7 +186,15 @@
         "alfa8",
         "health data",
         "dataset search"
-      ]
+      ],
+      "demo": {
+        "label": "Try the demo",
+        "url": "demos/mindcube/"
+      },
+      "image": {
+        "src": "assets/img/project-mindcube",
+        "alt": "Mindcube demo showing a search box, a 3D map of dataset points with the matches lit up, and the selected dataset"
+      }
     },
     {
       "id": "clinical-qa",

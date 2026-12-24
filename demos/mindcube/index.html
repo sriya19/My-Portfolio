@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mindcube Data Map demo | Sriya Pothula</title>
+  <meta name="description" content="Search 344 public CDC dataset records by keyword or by meaning, and see them on a 3D map where similar datasets sit together. Runs in your browser.">
+  <link rel="canonical" href="https://sriya19.github.io/My-Portfolio/demos/mindcube/">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../shared/demo.css">
+  <link rel="stylesheet" href="mindcube.css">
+  <script type="module" src="mindcube.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M9 6h9v9M18 6 7 17"/></symbol>
+  </svg>
+
+  <header class="demo-header">
+    <a class="back" href="../../#projects"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>Sriya Pothula <span>/ Projects</span></a>
+    <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to light theme">
+      <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+      <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+    </button>
+  </header>
+
+  <main class="demo">
+    <p class="kicker">Project demo</p>
+    <h1>Mindcube Data Map US</h1>
+    <p class="lede">Search a catalog of public health datasets by keyword or by meaning. Every dataset is a point on the map, and similar datasets sit close together.</p>
+    <p class="notice" id="sourceNote">A small public sample of the capstone: 344 dataset records from data.cdc.gov. The full project covered more than 1,300 CDC and SAMHSA datasets.</p>
+
+    <noscript><p class="notice">This demo needs JavaScript, because the search runs in your browser.</p></noscript>
+
+    <section class="card search-card" aria-labelledby="searchTitle">
+      <h2 id="searchTitle" class="visually-hidden">Search the catalog</h2>
+      <form id="searchForm" class="search-form" role="search">
+        <label class="field field--grow"><span>Describe the data you are looking for</span>
+          <input type="search" id="query" autocomplete="off" maxlength="160" placeholder="For example: teenagers feeling sad or hopeless">
+        </label>
+        <fieldset class="modes">
+          <legend>Search by</legend>
+          <label><input type="radio" name="mode" value="meaning" checked> Meaning</label>
+          <label><input type="radio" name="mode" value="keyword"> Keywords</label>
+        </fieldset>
+        <button type="submit" class="btn btn--primary">Search</button>
+      </form>
+      <div class="chip-row" id="suggestions" role="group" aria-label="Suggested searches"></div>
+      <p class="status-line" id="searchStatus" role="status"></p>
+      <div class="model-row">
+        <button type="button" class="btn btn--ghost btn--small" id="loadModel">Load the model to search your own words by meaning</button>
+        <div class="progress" id="modelProgress" hidden><span></span></div>
+        <span class="status-line" id="modelStatus" role="status"></span>
+      </div>
+    </section>
+
+    <div class="grid grid--even">
+      <section class="card" aria-labelledby="mapTitle">
+        <h2 id="mapTitle">The catalog as a map</h2>
+        <p class="hint">Drag to turn it. Select a point to read about that dataset. A search lights up its matches.</p>
+        <div class="map" id="map">
+          <div class="map-tools">
+            <button type="button" class="icon-btn" id="zoomIn" aria-label="Zoom in">+</button>
+            <button type="button" class="icon-btn" id="zoomOut" aria-label="Zoom out">-</button>
+            <button type="button" class="btn btn--ghost btn--small" id="spin" aria-pressed="true">Turning</button>
+          </div>
+        </div>
+        <p class="map-legend"><span><i class="dot dot--base"></i>Dataset</span><span><i class="dot dot--match"></i>Search match</span><span><i class="dot dot--picked"></i>Selected</span></p>
+      </section>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="detailTitle" aria-live="polite">
+          <h2 id="detailTitle">Selected dataset</h2>
+          <div id="detail"><p class="hint">Select a result or a point on the map.</p></div>
+        </section>
+        <section class="card" aria-labelledby="resultsTitle">
+          <h2 id="resultsTitle">Results</h2>
+          <ol id="results" class="results"><li class="hint">Try a suggested search, or type your own.</li></ol>
+        </section>
+      </div>
+    </div>
+
+    <div class="notes">
+      <section class="card">
+        <h2>How it works</h2>
+        <ul>
+          <li>A script downloads public dataset records from data.cdc.gov: the name, description, category and link of each one. No health data itself is copied.</li>
+          <li>Keyword search ranks records with BM25, which rewards rare words that appear in both the query and the record.</li>
+          <li>Search by meaning turns the query and each record into a vector with a small embedding model and ranks by how close they are. It finds "depression" for a query about feeling sad or hopeless.</li>
+          <li>Switch between the two to compare them. For a search such as "people who cannot afford to see a doctor", keywords latch on to the word "people" and miss the point.</li>
+          <li>The map squeezes each record's 384 numbers down to three with UMAP, which keeps neighbours close. The topic names come from clustering.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Limits</h2>
+        <ul>
+          <li>This is a small sample. The capstone indexed more than 1,300 datasets in 14,000 text chunks, stored in PostgreSQL with pgvector, and it also covered SAMHSA.</li>
+          <li>The capstone could write an answer to a question with a language model. This demo stops at finding the right datasets, so it needs no key and never sleeps.</li>
+          <li>Search by meaning for your own words needs a 49 MB model download. Suggested searches use vectors made in advance.</li>
+          <li>The map is a flattening of a much larger space, so distance on it is only a rough guide.</li>
+          <li>Records were fetched once. A dataset may have been updated or retired on data.cdc.gov since.</li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="demo-foot">
+      <a class="btn btn--ghost" href="https://github.com/sriya19/alfa8-final-mental-health-platform" target="_blank" rel="noopener">View the capstone code</a>
+      <a class="btn btn--ghost" href="../../#projects">Back to the portfolio</a>
+    </p>
+  </main>
+</body>
+</html>
