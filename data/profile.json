@@ -288,15 +288,16 @@
       "oneLine": "Predict the winner of a cricket match before it starts, and be honest about how hard that is.",
       "problem": "Can you call an IPL match before the first ball from team history, form, venue and the toss?",
       "did": [
-        "Built with my course team on 1,095 matches from 2008 to 2024.",
-        "The deployed model is a logistic regression that is tested only on seasons it has not seen."
+        "Built with my course team on 1,095 matches from 2008 to 2024. The 1,076 that had a winner were used.",
+        "Every input is built only from earlier matches, and the model is tested only on later matches it has not seen.",
+        "The demo adds a head-to-head view and a note on what I learned about leakage."
       ],
       "stack": [
         "Python",
         "pandas",
         "scikit-learn"
       ],
-      "results": "About 54 to 55% accuracy on later seasons and a ROC-AUC of about 0.55. Predicting cricket before a match is hard, and the honest test is on future seasons.",
+      "results": "About 54% accuracy on later matches and a ROC-AUC of 0.55. A coin gets 50%. Across the five test blocks, accuracy ran from 45% to 60%, so this is a small edge and the page says so.",
       "demo": {
         "label": "Try the demo",
         "url": "https://sriya19.github.io/IPL-Match-Outcome-Prediction/"
@@ -932,7 +933,7 @@
           "data science",
           "statistics"
         ],
-        "answer": "She does predictive modeling with scikit-learn and R. Three projects show it: Fraud Detection (logistic regression, random forest and gradient boosting with class weights), IPL Match Outcome Prediction (logistic regression tested on later seasons) and Abalone Age Prediction (regression with a clean train and test split).",
+        "answer": "She does predictive modeling with scikit-learn and R. Three projects show it: Fraud Detection (logistic regression, random forest and gradient boosting with class weights), IPL Match Outcome Prediction (logistic regression tested on later matches) and Abalone Age Prediction (regression with a clean train and test split).",
         "action": {
           "section": "projects"
         },

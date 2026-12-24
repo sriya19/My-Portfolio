@@ -193,6 +193,8 @@ main { display: block; }
 .intro__label { font-size: 0.86rem; color: var(--muted); }
 .intro__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .intro__controls:empty { display: none; }
+/* With JavaScript on, the play button is coming: keep its row so the hero does not jump. */
+html.js .intro__controls:empty { display: flex; min-height: 40px; }
 .intro__bar { display: flex; flex-wrap: wrap; gap: 8px; }
 .intro__bar[hidden], .intro__start[hidden], .intro__progress[hidden] { display: none; }
 .intro__controls .icon-btn { width: 44px; height: 44px; }

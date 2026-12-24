@@ -1,11 +1,12 @@
 // Fraud demo: replays held-out payments, scores each one in the browser and
 // explains the score. The trade-off numbers use the whole test period.
-import { startTheme, calm, money, percent, el, svg } from '../shared/demo.js';
+import { startTheme, firstPaint, calm, money, percent, el, svg } from '../shared/demo.js';
 import { scorePayment, describe } from './model.js';
 
 const $ = (id) => document.getElementById(id);
 const MAX_ROWS = 12;
 
+await firstPaint;
 const [model, streamFile] = await Promise.all([
   fetch('model.json').then((r) => r.json()),
   fetch('stream.json').then((r) => r.json()),

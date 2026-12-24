@@ -1,11 +1,15 @@
 // Abalone demo: sliders feed a gradient boosting model that runs in the
 // browser, and a 3D shell follows the measurements and the predicted rings.
-import { startTheme, el, cssVar, calm } from '../shared/demo.js';
+import { startTheme, firstPaint, el, cssVar, calm } from '../shared/demo.js';
 import { predictRings, toFeatures, typicalFor } from './model.js';
-import { createShell } from './shell.js';
 
 const $ = (id) => document.getElementById(id);
-const model = await fetch('model.json').then((r) => r.json());
+await firstPaint;
+// The 3D shell code (three.js) loads alongside the model, after the page has painted.
+const [model, { createShell }] = await Promise.all([
+  fetch('model.json').then((r) => r.json()),
+  import('./shell.js'),
+]);
 
 const FIELDS = [
   { key: 'length', label: 'Length', unit: 'mm', step: 1 },

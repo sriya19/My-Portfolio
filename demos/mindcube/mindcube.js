@@ -1,14 +1,18 @@
 // Mindcube demo: keyword and semantic search over public CDC dataset records,
 // with a 3D map of the catalog. Everything runs in the browser.
-import { startTheme, el, cssVar, calm } from '../shared/demo.js';
+import { startTheme, firstPaint, el, cssVar, calm } from '../shared/demo.js';
 import { bm25Scores, decodeVectors, cosine, words } from '../shared/search.js';
 import { createEmbedder, DOWNLOAD_MB } from '../shared/embedder.js';
-import { createMap } from './map.js';
 
 const $ = (id) => document.getElementById(id);
 const TOP = 12;
 
-const catalog = await fetch('catalog.json').then((r) => r.json());
+await firstPaint;
+// The 3D map code (three.js) loads alongside the catalog, after the page has painted.
+const [catalog, { createMap }] = await Promise.all([
+  fetch('catalog.json').then((r) => r.json()),
+  import('./map.js'),
+]);
 const records = catalog.records;
 const vectors = decodeVectors(catalog.vectors, catalog.model.dim);
 const suggestedVectors = decodeVectors(catalog.suggested_vectors, catalog.model.dim);

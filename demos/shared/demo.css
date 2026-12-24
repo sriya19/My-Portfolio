@@ -95,7 +95,7 @@ input[type="range"] { width: 100%; accent-color: var(--warm); min-height: 32px; 
 .tile { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
 .tile dt { font-size: 0.78rem; color: var(--muted); }
 .tile dd { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.15; }
-.tile small { display: block; font-family: var(--font-text); font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+.tile small, .tile dd.tile__note { display: block; font-family: var(--font-text); font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
 
 .table-wrap { overflow-x: auto; }
 table.data { width: 100%; border-collapse: collapse; font-size: 0.9rem; }

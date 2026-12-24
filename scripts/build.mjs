@@ -350,4 +350,45 @@ ${contact()}
 `;
 
 await writeFile('index.html', html);
+
+// Sharing and search files, built from the same data.
+const today = new Date().toISOString().slice(0, 10);
+const pages = ['', ...projects.filter((p) => p.demo && !/^https?:/.test(p.demo.url)).map((p) => p.demo.url)];
+await writeFile('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map((path) => `  <url><loc>${esc(meta.url + path)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+</urlset>
+`);
+await writeFile('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${meta.url}sitemap.xml\n`);
+
+const sitePath = new URL(meta.url).pathname;
+await writeFile('404.html', `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | ${esc(person.name)}</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="${sitePath}assets/img/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #070b1a; color: #edf0fa; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+    main { max-width: 34rem; }
+    p.kicker { margin: 0; font-size: 0.78rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: #ffb454; }
+    h1 { margin: 0.2em 0 0.4em; font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 600; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
+    p { margin: 0 0 1.4em; color: #aab4d6; }
+    a.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0.6em 1.25em; border-radius: 999px; background: #ffb454; color: #1c1203; font-weight: 620; text-decoration: none; }
+    a.btn:focus-visible { outline: 2px solid #74d4ff; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">Page not found</p>
+    <h1>That page is not here.</h1>
+    <p>The link may be old, or the address may have a typo. The portfolio and every project demo start from the home page.</p>
+    <a class="btn" href="${sitePath}">Go to the portfolio</a>
+  </main>
+</body>
+</html>
+`);
 console.log(`index.html built: ${projects.length} projects shown, ${(html.length / 1024).toFixed(1)} KB`);

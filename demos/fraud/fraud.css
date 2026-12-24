@@ -37,7 +37,7 @@
 
 #tradeoff { margin: 14px 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #tradeoff .tile { padding: 10px 12px; }
-#tradeoff dd { font-size: 1.6rem; }
+#tradeoff dd:not(.tile__note) { font-size: 1.6rem; }
 #curve { margin-top: 6px; }
 #curve .line { fill: none; stroke: var(--chart-cool); stroke-width: 2; stroke-linejoin: round; }
 #curve .dot { fill: var(--chart-warm); stroke: var(--surface-solid); stroke-width: 2; }
@@ -60,7 +60,16 @@
 .why__legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 2px; font-size: 0.82rem; color: var(--muted); }
 .why__legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
+/* Space is reserved for content that arrives after the data loads, so nothing
+   below it jumps. The stream holds 12 payments once it is full. */
+#streamWrap { min-height: 442px; }
+#curve { aspect-ratio: 420 / 236; }
+#tradeoff .tile__note { min-height: 2.7em; }
+
 @media (max-width: 620px) {
+  #streamWrap { min-height: 764px; }
+  #streamCount { min-height: 3.2em; }
+  #tradeoff .tile__note { min-height: 1.35em; }
   /* Each payment becomes two lines: what it was, then how it scored. */
   .stream, .stream tbody { display: block; }
   .stream thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

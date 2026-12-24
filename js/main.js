@@ -56,13 +56,20 @@ function webglWorks() {
   } catch { return false; }
 }
 
-const canRender3d = webglWorks();
+// Checked on first use, after the text has painted, because creating a
+// WebGL context is slow on some phones.
+let webglChecked = null;
+const canRender3d = () => (webglChecked ??= webglWorks());
 let sceneLoading = null;
+const nextTask = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 function loadScene() {
   if (!sceneLoading) {
     sceneLoading = import('./scene/index.js')
-      .then((mod) => mod.startScene({ hub, state, onSlow: handleSlowDevice }))
+      .then(async (mod) => {
+        await nextTask(); // let the page breathe between loading three.js and building the scene
+        return mod.startScene({ hub, state, onSlow: handleSlowDevice });
+      })
       .catch((error) => {
         console.warn('3D scene could not start', error);
         setView('quick', false);
@@ -78,7 +85,7 @@ function handleSlowDevice() {
 }
 
 export function setView(view, save) {
-  if (view === '3d' && !canRender3d) view = 'quick';
+  if (view === '3d' && !canRender3d()) view = 'quick';
   root.dataset.view = view;
   if (save) store.set('view', view);
   quickSwitch?.setAttribute('aria-checked', String(view === 'quick'));
@@ -91,12 +98,17 @@ function whenIdle(fn) {
   else setTimeout(fn, 200);
 }
 
+// Runs fn only after the text has been painted, so nothing heavy competes
+// with the first view of the page. The timer covers tabs opened in the background.
+function afterFirstPaint(fn) {
+  let done = false;
+  const run = () => { if (!done) { done = true; whenIdle(fn); } };
+  requestAnimationFrame(() => requestAnimationFrame(run));
+  setTimeout(run, 1500);
+}
+
 if (quickSwitch) {
   quickSwitch.hidden = false;
-  if (!canRender3d) {
-    quickSwitch.disabled = true;
-    quickSwitch.title = 'The 3D view needs WebGL, which this browser does not offer.';
-  }
   quickSwitch.addEventListener('click', () => {
     const next = root.dataset.view === 'quick' ? '3d' : 'quick';
     setView(next, true);
@@ -105,7 +117,13 @@ if (quickSwitch) {
 }
 
 // Start in the view chosen before first paint, once the text has rendered.
-const startView = () => setView(root.dataset.view === '3d' ? '3d' : 'quick', false);
+const startView = () => afterFirstPaint(() => {
+  if (quickSwitch && !canRender3d()) {
+    quickSwitch.disabled = true;
+    quickSwitch.title = 'The 3D view needs WebGL, which this browser does not offer.';
+  }
+  setView(root.dataset.view === '3d' ? '3d' : 'quick', false);
+});
 if (document.readyState === 'complete') startView();
 else window.addEventListener('load', startView, { once: true });
 
@@ -198,8 +216,10 @@ function lazy(path, init) {
   return () => import(path).then((mod) => mod[init]({ hub, state, announce, toast, openProject, setView })).catch((e) => console.warn(path, e));
 }
 
-window.addEventListener('load', () => {
-  whenIdle(lazy('./intro-player.js', 'startIntro'));
+const startLater = () => afterFirstPaint(() => {
+  lazy('./intro-player.js', 'startIntro')();
   whenIdle(lazy('./assistant.js', 'startAssistant'));
   whenIdle(lazy('./sql-box.js', 'startSqlBox'));
-}, { once: true });
+});
+if (document.readyState === 'complete') startLater();
+else window.addEventListener('load', startLater, { once: true });

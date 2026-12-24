@@ -11,6 +11,12 @@
 .modes input { accent-color: var(--warm); width: 16px; height: 16px; }
 
 .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+/* Reserved so the page does not jump when the suggested searches arrive. */
+#suggestions { min-height: 124px; align-content: start; }
+@media (max-width: 860px) { #suggestions { min-height: 168px; } }
+@media (max-width: 640px) { #suggestions { min-height: 212px; } }
+@media (max-width: 500px) { #suggestions { min-height: 256px; } }
+@media (max-width: 420px) { #suggestions { min-height: 300px; } }
 .chip-row button {
   min-height: 36px;
   padding: 0.3em 0.9em;

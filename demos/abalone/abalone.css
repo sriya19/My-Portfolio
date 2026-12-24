@@ -1,6 +1,10 @@
 /* Abalone demo only. */
 
 .sliders { display: grid; gap: 12px; margin: 10px 0 16px; }
+/* Reserved so the page does not jump when the sliders are built. */
+#sliders { min-height: 510px; }
+#ageDetail { min-height: 2.9em; }
+@media (max-width: 420px) { #ageDetail { min-height: 4.4em; } }
 .slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; }
 .slider label { font-size: 0.92rem; }
 .slider output { font-variant-numeric: tabular-nums; font-size: 0.9rem; color: var(--muted); }

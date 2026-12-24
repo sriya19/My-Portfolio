@@ -1,11 +1,12 @@
 // Clinical QA demo: ranks the passages of one made-up patient's notes for a
 // question and quotes the best sentence. Everything runs in the browser.
-import { startTheme, el, percent } from '../shared/demo.js';
+import { startTheme, firstPaint, el, percent } from '../shared/demo.js';
 import { bm25Scores, decodeVectors, cosine, rankPassages } from '../shared/search.js';
 import { createEmbedder, DOWNLOAD_MB } from '../shared/embedder.js';
 
 const $ = (id) => document.getElementById(id);
 
+await firstPaint;
 const [corpus, comparison] = await Promise.all([
   fetch('corpus.json').then((r) => r.json()),
   fetch('model_comparison.json').then((r) => r.json()).catch(() => null),

@@ -17,6 +17,15 @@ export function startTheme(onChange) {
   toggle?.addEventListener('click', () => apply(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
 }
 
+// Resolves once the page has painted, so loading data and 3D code never
+// delays the first view. The timer covers tabs opened in the background.
+export const firstPaint = new Promise((resolve) => {
+  let done = false;
+  const finish = () => { if (!done) { done = true; resolve(); } };
+  requestAnimationFrame(() => requestAnimationFrame(finish));
+  setTimeout(finish, 1200);
+});
+
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const money = (value) => `$${Number(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 export const percent = (value, digits = 0) => `${(value * 100).toFixed(digits)}%`;

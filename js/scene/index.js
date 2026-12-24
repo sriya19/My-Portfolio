@@ -24,7 +24,11 @@ const TAN = Math.tan((FOV * Math.PI) / 360);
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const smooth = (v) => v * v * (3 - 2 * v);
 
-export function startScene({ hub, state, onSlow }) {
+// Building the scene is split into short steps with a pause between them,
+// so a slow phone can still scroll and respond while it warms up.
+const pause = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+export async function startScene({ hub, state, onSlow }) {
   const canvas = document.getElementById('scene');
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
@@ -35,6 +39,7 @@ export function startScene({ hub, state, onSlow }) {
   const count = smallScreen ? 6000 : innerWidth < 1100 ? 10000 : 16000;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+  await pause();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.5, 400);
 
@@ -60,8 +65,10 @@ export function startScene({ hub, state, onSlow }) {
 
   // ----- Scene objects
   const formations = buildFormations(THREE, count, { skillGroups, projectCount: projectIds.length });
+  await pause();
   const particles = createParticles(THREE, count, formations);
   scene.add(particles.points);
+  await pause();
 
   const centers = STATIONS.map((s) => new THREE.Vector3(...s.center));
   const index = Object.fromEntries(STATIONS.map((s, i) => [s.id, i]));
@@ -69,10 +76,12 @@ export function startScene({ hub, state, onSlow }) {
 
   const projects = createProjects(THREE, projectIds, STATIONS[index.projects].center);
   scene.add(projects.root);
+  await pause();
   const pipeline = createPipelineExtras(THREE, STATIONS[index.experience].center, jobs, palette);
   scene.add(pipeline.group);
   const skills = createSkillExtras(THREE, STATIONS[index.skills].center, formations.skillLayout, palette);
   scene.add(skills.group);
+  await pause();
 
   const hemi = new THREE.HemisphereLight(0xffffff, 0x000000, 1);
   const key = new THREE.DirectionalLight(0xffffff, 1);
@@ -433,12 +442,23 @@ export function startScene({ hub, state, onSlow }) {
     }
   }
 
+  let compiled = false;
   function start() {
     if (running || document.hidden || root.dataset.view !== '3d') return;
     running = true;
     layout();
     last = performance.now();
-    raf = requestAnimationFrame(frame);
+    if (compiled) { raf = requestAnimationFrame(frame); return; }
+    // First start: let the browser compile the shaders in the background
+    // where it can, so the page stays responsive while the scene warms up.
+    const go = () => {
+      compiled = true;
+      if (!running) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    };
+    if (renderer.compileAsync) renderer.compileAsync(scene, camera).then(go, go);
+    else go();
   }
 
   function stop() {

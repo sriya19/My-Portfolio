@@ -6,6 +6,12 @@
   <title>Fraud Detection demo | Sriya Pothula</title>
   <meta name="description" content="Watch a fraud model score a stream of synthetic payments, move the threshold to trade fraud caught against customers bothered, and see why each payment was flagged.">
   <link rel="canonical" href="https://sriya19.github.io/My-Portfolio/demos/fraud/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fraud Detection demo | Sriya Pothula">
+  <meta property="og:description" content="Watch a fraud model score a stream of synthetic payments, move the threshold to trade fraud caught against customers bothered, and see why each payment was flagged.">
+  <meta property="og:url" content="https://sriya19.github.io/My-Portfolio/demos/fraud/">
+  <meta property="og:image" content="https://sriya19.github.io/My-Portfolio/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -58,7 +64,7 @@
           </label>
           <label class="check"><input type="checkbox" id="truth" checked> Show what was really fraud</label>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" id="streamWrap">
           <table class="data stream" role="table" aria-describedby="streamCount">
             <thead role="rowgroup">
               <tr role="row"><th scope="col" role="columnheader" class="when">Time</th><th scope="col" role="columnheader">Category</th><th scope="col" role="columnheader" class="num">Amount</th><th scope="col" role="columnheader">Risk score</th><th scope="col" role="columnheader">Decision</th></tr>
@@ -76,9 +82,9 @@
           <label class="visually-hidden" for="threshold">Threshold</label>
           <input type="range" id="threshold" min="0.01" max="0.98" step="0.01" value="0.22">
           <dl class="tiles" id="tradeoff">
-            <div class="tile"><dt>Fraud caught</dt><dd id="recallValue">0%</dd><small id="recallNote"></small></div>
-            <div class="tile"><dt>Honest customers bothered</dt><dd id="fpValue">0</dd><small id="fpNote"></small></div>
-            <div class="tile"><dt>Flags that are real fraud</dt><dd id="precisionValue">0%</dd><small id="precisionNote"></small></div>
+            <div class="tile"><dt>Fraud caught</dt><dd id="recallValue">0%</dd><dd class="tile__note" id="recallNote"></dd></div>
+            <div class="tile"><dt>Honest customers bothered</dt><dd id="fpValue">0</dd><dd class="tile__note" id="fpNote"></dd></div>
+            <div class="tile"><dt>Flags that are real fraud</dt><dd id="precisionValue">0%</dd><dd class="tile__note" id="precisionNote"></dd></div>
           </dl>
           <div class="chart" id="curve" role="img" aria-label="Precision against recall for the model on the test period, with the current threshold marked"></div>
           <details class="table-view">
