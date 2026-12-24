@@ -1,0 +1,75 @@
+{
+  "model": "gte-small",
+  "scope": "Each question is ranked against that patient's four notes: about 20 passages and 28 sentences.",
+  "questions": {
+    "total": 348,
+    "answerable": 312,
+    "unanswerable": 36
+  },
+  "retrieval_all": {
+    "keyword": {
+      "questions": 312,
+      "hit_at_1": 0.4904,
+      "hit_at_3": 0.7051,
+      "mrr": 0.6306,
+      "exact_sentence": 0.4647,
+      "rouge_l": 0.5058
+    },
+    "semantic": {
+      "questions": 312,
+      "hit_at_1": 0.7308,
+      "hit_at_3": 0.891,
+      "mrr": 0.8228,
+      "exact_sentence": 0.7083,
+      "rouge_l": 0.7401
+    }
+  },
+  "retrieval_direct": {
+    "keyword": {
+      "questions": 156,
+      "hit_at_1": 0.7436,
+      "hit_at_3": 0.9679,
+      "mrr": 0.8515,
+      "exact_sentence": 0.7436,
+      "rouge_l": 0.7836
+    },
+    "semantic": {
+      "questions": 156,
+      "hit_at_1": 0.8269,
+      "hit_at_3": 0.9808,
+      "mrr": 0.9044,
+      "exact_sentence": 0.8077,
+      "rouge_l": 0.8453
+    }
+  },
+  "retrieval_paraphrase": {
+    "keyword": {
+      "questions": 156,
+      "hit_at_1": 0.2372,
+      "hit_at_3": 0.4423,
+      "mrr": 0.4097,
+      "exact_sentence": 0.1859,
+      "rouge_l": 0.2279
+    },
+    "semantic": {
+      "questions": 156,
+      "hit_at_1": 0.6346,
+      "hit_at_3": 0.8013,
+      "mrr": 0.7411,
+      "exact_sentence": 0.609,
+      "rouge_l": 0.6349
+    }
+  },
+  "not_found": {
+    "threshold": 0.835,
+    "chosen_on": "patients P01 to P06",
+    "reported_on": "patients P07 to P12",
+    "answerable_questions": 156,
+    "answered_with_right_passage": 94,
+    "answered_with_wrong_passage": 23,
+    "wrongly_refused": 39,
+    "unanswerable_questions": 18,
+    "correctly_refused": 14,
+    "answered_when_it_should_refuse": 4
+  }
+}

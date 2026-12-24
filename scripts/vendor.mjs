@@ -26,6 +26,13 @@ await build({
 await copyFile('node_modules/sql.js/dist/sql-wasm.js', 'vendor/sqljs/sql-wasm.js');
 await copyFile('node_modules/sql.js/dist/sql-wasm.wasm', 'vendor/sqljs/sql-wasm.wasm');
 
+// ONNX Runtime Web (WebAssembly build), loaded only when a visitor turns on
+// semantic search in a demo.
+await mkdir('vendor/ort', { recursive: true });
+for (const file of ['ort.wasm.min.mjs', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm']) {
+  await copyFile(`node_modules/onnxruntime-web/dist/${file}`, `vendor/ort/${file}`);
+}
+
 // Fonts: Latin subsets of the two variable fonts.
 await copyFile('node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2', 'vendor/fonts/fraunces-latin.woff2');
 await copyFile('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'vendor/fonts/inter-latin.woff2');
@@ -33,6 +40,7 @@ await copyFile('node_modules/@fontsource-variable/inter/files/inter-latin-wght-n
 const versions = {
   three: ver('three'),
   'sql.js': ver('sql.js'),
+  'onnxruntime-web': ver('onnxruntime-web'),
   '@fontsource-variable/fraunces': ver('@fontsource-variable/fraunces'),
   '@fontsource-variable/inter': ver('@fontsource-variable/inter'),
 };

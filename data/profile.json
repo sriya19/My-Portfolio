@@ -195,13 +195,14 @@
       "problem": "Clinical notes are long free text. The project asked whether a retrieval system could find the passage that answers a question and show where the answer came from.",
       "did": [
         "The original course project used Sentence-BERT (all-MiniLM-L6-v2) for retrieval, FAISS for search and GPT-4 for answers behind a Gradio interface, scored with BERTScore and ROUGE.",
-        "This public version is rebuilt from scratch on notes I wrote myself, so it can be shared openly."
+        "This public version is rebuilt from scratch on 48 notes I wrote myself: a retrieval pipeline in Python with FAISS, an evaluation script, and a demo that quotes the answer from the notes and says so when it cannot find one."
       ],
       "stack": [
         "Python",
-        "Sentence-BERT (all-MiniLM-L6-v2)",
+        "ONNX Runtime",
         "FAISS",
-        "ONNX Runtime"
+        "Sentence embeddings (gte-small)",
+        "JavaScript"
       ],
       "notice": "Rebuilt demo. Every patient and note is made up. Not for medical use.",
       "terms": [
@@ -215,7 +216,20 @@
         "healthcare",
         "sbert",
         "sentence-bert"
-      ]
+      ],
+      "results": "On 312 questions with known answers, the right passage came first 73% of the time and within the top three 89% of the time. Keyword search alone managed 49%. The original project's embedding model scored 57% on the same test, so the rebuild uses a different small model.",
+      "demo": {
+        "label": "Try the demo",
+        "url": "demos/clinical-qa/"
+      },
+      "code": {
+        "label": "View the code",
+        "url": "https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/clinical-qa-demo"
+      },
+      "image": {
+        "src": "assets/img/project-clinical-qa",
+        "alt": "Clinical question answering demo showing a question, the quoted answer and ranked passages with the supporting sentence highlighted"
+      }
     },
     {
       "id": "fraud",
