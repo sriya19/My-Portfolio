@@ -107,7 +107,7 @@ def export_boosting(model: GradientBoostingClassifier, X_sample: np.ndarray, pri
                 value[node] = (value[left] * weight[left] + value[right] * weight[right]) / (weight[left] + weight[right])
         trees.append({
             "f": [int(v) for v in t.feature],
-            "t": [round(float(v), 6) for v in t.threshold],
+            "t": [float(v) for v in t.threshold],      # full precision: scikit-learn compares 32-bit values against these
             "l": [int(v) for v in t.children_left],
             "r": [int(v) for v in t.children_right],
             "v": [round(float(v), 6) for v in value],
@@ -216,7 +216,7 @@ def main() -> None:
         stream.append({
             "id": row.txn_id, "ts": row.ts.strftime("%Y-%m-%d %H:%M"), "customer": row.customer_id, "merchant": row.merchant_id,
             "category": row.category, "amount": float(row.amount), "home": int(row.customer_zip), "where": int(row.merchant_zip),
-            "fraud": int(row.is_fraud), "x": [round(float(v), 5) for v in row[FEATURES]], "py": round(float(te[i]), 6),
+            "fraud": int(row.is_fraud), "x": [round(float(v), 6) for v in row[FEATURES]], "py": round(float(te[i]), 6),
         })
     Path(args.export, "stream.json").write_text(json.dumps({
         "note": "700 payments from the held-out test period: 70 fraud and 630 honest, in time order. Fraud is over-represented here so the stream is worth watching; the trade-off numbers use the whole test period at its true rate.",

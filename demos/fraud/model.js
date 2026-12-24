@@ -13,7 +13,8 @@ export function scorePayment(model, x) {
     let node = 0;
     bias += model.learning_rate * tree.v[0];
     while (tree.f[node] >= 0) {
-      const next = x[tree.f[node]] <= tree.t[node] ? tree.l[node] : tree.r[node];
+      // Math.fround: scikit-learn compares 32-bit feature values, so the browser must too.
+      const next = Math.fround(x[tree.f[node]]) <= tree.t[node] ? tree.l[node] : tree.r[node];
       push[tree.f[node]] += model.learning_rate * (tree.v[next] - tree.v[node]);
       node = next;
     }

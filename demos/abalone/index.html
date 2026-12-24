@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abalone Age Prediction demo | Sriya Pothula</title>
+  <meta name="description" content="Move the sliders for an abalone's size and weight, watch the 3D shell change, and see the age a model predicts with its typical error. Trained on the UCI Abalone dataset.">
+  <link rel="canonical" href="https://sriya19.github.io/My-Portfolio/demos/abalone/">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../shared/demo.css">
+  <link rel="stylesheet" href="abalone.css">
+  <script type="module" src="abalone.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
+  </svg>
+
+  <header class="demo-header">
+    <a class="back" href="../../#projects"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>Sriya Pothula <span>/ Projects</span></a>
+    <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to light theme">
+      <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+      <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+    </button>
+  </header>
+
+  <main class="demo">
+    <p class="kicker">Project demo</p>
+    <h1>Abalone Age Prediction</h1>
+    <p class="lede">The age of an abalone is found by cutting the shell and counting its rings under a microscope. This model estimates the age from measurements you can take without harming the animal.</p>
+    <p class="notice">Trained on the public UCI Abalone dataset (4,177 shells measured in Tasmania). The model runs in your browser.</p>
+
+    <noscript><p class="notice">This demo needs JavaScript, because the model runs in your browser.</p></noscript>
+
+    <div class="grid grid--even">
+      <section class="card" aria-labelledby="measureTitle">
+        <h2 id="measureTitle">Measurements</h2>
+        <label class="check"><input type="checkbox" id="linked" checked> Keep a typical shape when I change the length</label>
+        <div id="sliders" class="sliders"></div>
+        <label class="field sex-field"><span>Sex</span>
+          <select id="sex">
+            <option value="F">Female</option>
+            <option value="M" selected>Male</option>
+            <option value="I">Infant (not yet mature)</option>
+          </select>
+        </label>
+        <p class="status-line" id="warning" role="status"></p>
+        <button type="button" class="btn btn--ghost btn--small" id="reset">Reset to a typical shell</button>
+      </section>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="ageTitle" aria-live="polite">
+          <h2 id="ageTitle">Predicted age</h2>
+          <p class="age"><strong id="ageValue">0</strong> <span>years</span></p>
+          <p class="hint" id="ageDetail"></p>
+          <div class="age-scale" id="ageScale" role="img" aria-label="Predicted age with its typical error on a scale from 2 to 25 years">
+            <span class="age-scale__range" id="ageRange"></span>
+            <span class="age-scale__dot" id="ageDot"></span>
+            <div class="age-scale__ticks"><span>2</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25 years</span></div>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="shellTitle">
+          <h2 id="shellTitle">The shell</h2>
+          <p class="hint">One band for each predicted growth ring. Drag to turn it.</p>
+          <div class="shell" id="shell">
+            <div class="map-tools"><button type="button" class="btn btn--ghost btn--small" id="spin" aria-pressed="true">Turning</button></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="card results" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle">How good is it?</h2>
+      <p class="hint" id="resultsNote"></p>
+      <div class="table-wrap"><table class="data" id="resultsTable"></table></div>
+      <p class="hint" id="leakNote" style="margin-top:12px"></p>
+      <h3 class="sub">Typical error by predicted age</h3>
+      <div class="table-wrap"><table class="data" id="bandTable"></table></div>
+    </section>
+
+    <div class="notes">
+      <section class="card">
+        <h2>How it works</h2>
+        <ul>
+          <li>Each shell in the data has seven measurements, its sex class (male, female or infant) and a ring count. Age in years is the ring count plus 1.5.</li>
+          <li>One fifth of the shells were set aside before any training. Models were tuned with cross-validation on the rest and scored once on the held-out fifth.</li>
+          <li>Four models were compared: linear regression, a support vector machine, a random forest and gradient boosting. They all land close together.</li>
+          <li>Gradient boosting is exported as plain numbers and runs here in JavaScript. The page checks it against scikit-learn.</li>
+          <li>With "typical shape" on, moving the length slider sets the other measurements to their usual values for that length, taken from the data.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Limits</h2>
+        <ul>
+          <li>Size and weight explain only a bit more than half of the variation in age. Abalone keep adding rings after they stop growing, so old shells are underestimated.</li>
+          <li>The typical error is about one year for young shells and about two years above 12 years.</li>
+          <li>An earlier version of this project reported an R² of 0.92 for a random forest. That model was scored on shells it had been trained on. The honest figure is the one in the table.</li>
+          <li>The data is one species, from one region, measured in the early 1990s.</li>
+          <li>The 3D shell is an illustration. Its band count follows the prediction, not a real shell.</li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="hint credit">Data: Nash, W., Sellers, T., Talbot, S., Cawthorn, A. and Ford, W. (1994). Abalone. UCI Machine Learning Repository. <a class="text-link" href="https://doi.org/10.24432/C55C7W" target="_blank" rel="noopener">doi.org/10.24432/C55C7W</a>. Licensed CC BY 4.0.</p>
+
+    <p class="demo-foot">
+      <a class="btn btn--ghost" href="https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/abalone-age-prediction" target="_blank" rel="noopener">View the code</a>
+      <a class="btn btn--ghost" href="../../#projects">Back to the portfolio</a>
+    </p>
+  </main>
+</body>
+</html>

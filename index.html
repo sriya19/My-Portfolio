@@ -433,26 +433,39 @@
               <header class="project__head">
                 <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 24c0-3 4-3 4 0 0 5-8 5-8 0 0-8 13-8 13 0 0 11-18 11-18 0 0-14 23-14 23 0 0 9-6 15-14 15"/></svg>
                 <div>
-                  <p class="project__context">Regression on the UCI Abalone dataset</p>
+                  <p class="project__context">Regression on the UCI Abalone dataset (CC BY 4.0)</p>
                   <h3><a class="project__link" href="#project-abalone">Abalone Age Prediction</a></h3>
                   <p class="project__line">Estimate the age of an abalone from its size and weight, without cutting the shell.</p>
                 </div>
               </header>
+              <picture class="project__media">
+                <source type="image/avif" srcset="assets/img/project-abalone.avif">
+                <source type="image/webp" srcset="assets/img/project-abalone.webp">
+                <img class="project__shot" src="assets/img/project-abalone.webp" width="960" height="675" alt="Abalone demo showing measurement sliders, a predicted age of 11.6 years and a 3D shell" loading="lazy" decoding="async">
+              </picture>
               <div class="project__body">
                 <h4>The problem</h4>
                 <p>The age of an abalone is found by cutting the shell and counting rings under a microscope. A model that estimates age from simple measurements saves that work.</p>
                 <h4>What I did</h4>
                 <ul>
-                  <li>Retrained from scratch on the UCI Abalone dataset with a clean split between training and test data.</li>
+                  <li>Retrained from scratch on the UCI Abalone dataset with a clean split: one fifth of the shells were set aside before any training.</li>
+                  <li>Compared linear regression, a support vector machine, a random forest and gradient boosting, then exported the tree model to run in the browser.</li>
                   <li>An earlier version of this project scored models on data they had already seen, so only the new numbers are published here.</li>
                 </ul>
+                <h4>Results</h4>
+                <p>On 835 held-out shells the models explain a bit more than half of the variation in age (R² 0.55 to 0.58) and are typically off by about 1.5 years. The error is about one year for young shells and two years for shells over 12.</p>
                 <h4>Stack</h4>
                 <ul class="chips">
                   <li>Python</li>
                   <li>scikit-learn</li>
-                  <li>R</li>
+                  <li>JavaScript</li>
+                  <li>three.js</li>
                 </ul>
               </div>
+              <p class="project__actions">
+                <a class="btn btn--primary btn--small" href="demos/abalone/">Try the demo<span class="visually-hidden">: Abalone Age Prediction</span></a>
+                <a class="btn btn--ghost btn--small" href="https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/abalone-age-prediction" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>View the code<span class="visually-hidden">: Abalone Age Prediction</span></a>
+              </p>
             </article>
           </li>
         </ul>

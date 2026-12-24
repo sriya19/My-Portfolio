@@ -316,24 +316,39 @@
     {
       "id": "abalone",
       "name": "Abalone Age Prediction",
-      "context": "Regression on the UCI Abalone dataset",
+      "context": "Regression on the UCI Abalone dataset (CC BY 4.0)",
       "oneLine": "Estimate the age of an abalone from its size and weight, without cutting the shell.",
       "problem": "The age of an abalone is found by cutting the shell and counting rings under a microscope. A model that estimates age from simple measurements saves that work.",
       "did": [
-        "Retrained from scratch on the UCI Abalone dataset with a clean split between training and test data.",
+        "Retrained from scratch on the UCI Abalone dataset with a clean split: one fifth of the shells were set aside before any training.",
+        "Compared linear regression, a support vector machine, a random forest and gradient boosting, then exported the tree model to run in the browser.",
         "An earlier version of this project scored models on data they had already seen, so only the new numbers are published here."
       ],
       "stack": [
         "Python",
         "scikit-learn",
-        "R"
+        "JavaScript",
+        "three.js"
       ],
       "terms": [
         "abalone",
         "shell",
         "age prediction",
         "uci"
-      ]
+      ],
+      "results": "On 835 held-out shells the models explain a bit more than half of the variation in age (R² 0.55 to 0.58) and are typically off by about 1.5 years. The error is about one year for young shells and two years for shells over 12.",
+      "demo": {
+        "label": "Try the demo",
+        "url": "demos/abalone/"
+      },
+      "code": {
+        "label": "View the code",
+        "url": "https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/abalone-age-prediction"
+      },
+      "image": {
+        "src": "assets/img/project-abalone",
+        "alt": "Abalone demo showing measurement sliders, a predicted age of 11.6 years and a 3D shell"
+      }
     },
     {
       "id": "stone-dash",
