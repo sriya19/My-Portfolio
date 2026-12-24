@@ -471,11 +471,19 @@ main { display: block; }
 /* ---------- Quick view only: the still scene behind the hero ---------- */
 
 html[data-view="quick"] body {
-  background-image: var(--still, none), radial-gradient(900px 520px at 78% 0%, color-mix(in srgb, var(--cool) 13%, transparent), transparent 70%), radial-gradient(700px 480px at 8% 12%, color-mix(in srgb, var(--warm) 9%, transparent), transparent 70%);
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--bg) 42%, transparent) 0, var(--bg) min(760px, 90vh)),
+    image-set(url("../assets/img/scene-still-dark.avif") type("image/avif"), url("../assets/img/scene-still-dark.webp") type("image/webp"));
   background-repeat: no-repeat;
-  background-position: top center;
-  background-size: 100% auto, auto, auto;
+  background-position: top center, top right;
+  background-size: 100% 100%, max(1200px, 100vw) auto;
 }
+html[data-view="quick"][data-theme="light"] body {
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--bg) 42%, transparent) 0, var(--bg) min(760px, 90vh)),
+    image-set(url("../assets/img/scene-still-light.avif") type("image/avif"), url("../assets/img/scene-still-light.webp") type("image/webp"));
+}
+html[data-view="quick"] .site-header { background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 
 /* ---------- 3D view ---------- */
 
@@ -494,11 +502,13 @@ html.js[data-view="3d"] .backdrop canvas.is-ready { opacity: 1; }
 html.js[data-view="3d"] .site-header {
   position: fixed;
   left: 0; right: 0;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 88%, transparent), color-mix(in srgb, var(--bg) 0%, transparent));
-  border-bottom-color: transparent;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 html.js[data-view="3d"] main,
 html.js[data-view="3d"] .site-footer { position: relative; z-index: 1; }
+html.js[data-view="3d"] main { pointer-events: none; }
 
 html.js[data-view="3d"] .section {
   display: flex;
@@ -522,7 +532,7 @@ html.js[data-view="3d"] .panel {
   box-shadow: var(--shadow);
 }
 html.js[data-view="3d"] .panel--wide { max-width: 600px; }
-html.js[data-view="3d"] .panel--bare { padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; max-width: 640px; }
+html.js[data-view="3d"] .panel--bare { padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; max-width: min(640px, 50vw); }
 
 html.js[data-view="3d"] #experience,
 html.js[data-view="3d"] #education { justify-content: flex-end; }
@@ -604,8 +614,26 @@ html.js[data-view="3d"] .site-footer { padding-bottom: 96px; }
   .site-nav::-webkit-scrollbar { display: none; }
   .site-header { flex-wrap: wrap; row-gap: 0; padding-bottom: 4px; }
   .header-tools { margin-left: auto; }
-  :root { --header-h: 108px; }
+  :root { --header-h: 100px; }
+  .site-header { min-height: 0; padding-top: 6px; }
+  .site-nav a { min-height: 38px; }
   .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  /* 3D view on narrow screens: the scene shows in the top half, text below it. */
+  html.js[data-view="3d"] .section { align-items: flex-end; min-height: 0; padding-block: 54vh 6vh; }
+  html.js[data-view="3d"] .hero { padding-block: calc(var(--header-h) + 16px) 76px; align-content: end; min-height: 100svh; }
+  html.js[data-view="3d"] .panel, html.js[data-view="3d"] .panel--wide { max-width: none; -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--surface-solid) 93%, transparent); }
+  html.js[data-view="3d"] .panel--bare {
+    max-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 56px var(--gutter) 6px;
+    border-radius: 0;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 84%, transparent) 56px);
+  }
+  html.js[data-view="3d"] .hero { gap: 14px; }
+  html.js[data-view="3d"] .intro { max-width: 460px; -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--surface-solid) 93%, transparent); }
 }
 
 @media (max-width: 760px) {
@@ -621,11 +649,7 @@ html.js[data-view="3d"] .site-footer { padding-bottom: 96px; }
   .switch__label { font-size: 0.84rem; }
   .header-resume { display: none; }
 
-  html.js[data-view="3d"] .section { align-items: flex-end; min-height: 0; padding-block: 52vh 6vh; }
-  html.js[data-view="3d"] .hero { padding-block: calc(var(--header-h) + 16px) 76px; align-content: end; min-height: 100svh; }
-  html.js[data-view="3d"] .panel { max-width: none; -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--surface-solid) 92%, transparent); }
-  html.js[data-view="3d"] .panel--bare { background: none; }
-  html.js[data-view="3d"] .intro { grid-template-columns: 84px minmax(0, 1fr); max-width: none; -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--surface-solid) 92%, transparent); }
+  html.js[data-view="3d"] .intro { grid-template-columns: 84px minmax(0, 1fr); max-width: none; }
   html.js[data-view="3d"] .intro.is-active { grid-template-columns: 128px minmax(0, 1fr); }
   html.js[data-view="3d"] .skill-groups { grid-template-columns: minmax(0, 1fr); }
   .assistant-launch .assistant-launch__text { display: none; }
@@ -634,7 +658,7 @@ html.js[data-view="3d"] .site-footer { padding-bottom: 96px; }
 
 @media (max-width: 480px) {
   .eyebrow { flex-direction: column; gap: 0; }
-  .eyebrow span[aria-hidden] { display: none; }
+  .eyebrow__sep { display: none; }
 }
 
 @media (max-width: 420px) {

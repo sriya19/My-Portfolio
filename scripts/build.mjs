@@ -38,7 +38,7 @@ const glyph = (id) => `<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"
 const hero = () => `
     <section id="top" class="section hero" data-station="hero" aria-labelledby="hero-title">
       <div class="hero__text panel panel--bare">
-        <p class="eyebrow">${esc(person.location)} <span aria-hidden="true">/</span> ${esc(person.openTo)}</p>
+        <p class="eyebrow"><span>${esc(person.location)}</span><span class="eyebrow__sep" aria-hidden="true">/</span><span>${esc(person.openTo)}</span></p>
         <h1 id="hero-title">${esc(person.name)}</h1>
         <p class="headline">${esc(person.headline)}</p>
         <p class="tagline">${esc(person.tagline)}</p>
