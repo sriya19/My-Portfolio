@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "title": "Sriya Pothula | Data and Analytics Engineer",
+    "description": "Sriya Pothula is a data and analytics engineer. She builds pipelines, models and dashboards that turn messy data into decisions, and AI search tools people can question in plain English. Every project has a working demo.",
+    "url": "https://sriya19.github.io/My-Portfolio/",
+    "shareImage": "assets/img/share.png",
+    "shareImageAlt": "Glowing data points forming a connected structure on a deep navy background, with the name Sriya Pothula"
+  },
+  "config": {
+    "showStoneDash": false
+  },
+  "person": {
+    "name": "Sriya Pothula",
+    "headline": "Data and Analytics Engineer | Applied AI",
+    "tagline": "I build the pipelines, models and dashboards that turn messy data into decisions, and AI search tools people can question in plain English.",
+    "location": "Aldie, Virginia",
+    "openTo": "Open to relocation, remote and hybrid",
+    "availability": "Can start within one week",
+    "experienceYears": "nearly four years",
+    "email": "sriyasriya569@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/sriyapothula",
+    "github": "https://github.com/sriya19",
+    "resume": "Sriya_Pothula_Resume.pdf"
+  },
+  "about": "I'm a data and analytics engineer with nearly four years of experience across SAP, sales, inventory and public health data. At Infosys I built Python, PySpark and SQL pipelines for global clients and led the response when data broke. At Top Marble & Granite I owned the Snowflake models and Power BI dashboards that leadership used to plan. I also evaluate frontier AI models and build search and question answering tools of my own. I have a master's in Data Analytics Engineering from George Mason University.",
+  "experience": [
+    {
+      "id": "tmg-analyst",
+      "company": "Top Marble & Granite",
+      "role": "Data Analyst",
+      "location": "Chantilly, VA",
+      "dates": "April 2026 to December 2026",
+      "stage": "Model",
+      "bullets": [
+        "Owned SQL pipelines and dimensional models in Snowflake that combined sales, inventory and procurement data and replaced manual spreadsheet reporting.",
+        "Delivered Power BI dashboards on revenue, margins and inventory that leadership used to plan during a period of 33% revenue growth.",
+        "Explained the numbers to owners and sales staff who are not technical."
+      ]
+    },
+    {
+      "id": "handshake",
+      "company": "Handshake AI",
+      "role": "AI Trainer (part-time contract)",
+      "location": "Remote",
+      "dates": "April 2026 to Present",
+      "stage": "Evaluate",
+      "bullets": [
+        "Evaluate frontier AI models on multi-step reasoning, visual reasoning and tool use tasks.",
+        "Write ground truth answers and document the patterns behind model failures."
+      ]
+    },
+    {
+      "id": "tmg-intern",
+      "company": "Top Marble & Granite",
+      "role": "Data Analyst Intern",
+      "location": "Chantilly, VA",
+      "dates": "September 2025 to December 2025",
+      "stage": "Report",
+      "bullets": [
+        "Built SQL data models and reporting workflows across inventory, procurement and project data, which cut manual aggregation."
+      ]
+    },
+    {
+      "id": "infosys",
+      "company": "Infosys",
+      "role": "Senior Data Engineer, SAP Platform",
+      "location": "Hyderabad, India",
+      "dates": "March 2021 to December 2023",
+      "stage": "Pipeline",
+      "bullets": [
+        "Built Python, PySpark and SQL pipelines for high-volume order, shipment and freight data across SAP SD, TM and S/4HANA, saving about 30 hours of manual work a week.",
+        "Built data quality checks that caught missing keys, duplicates and failed transactions before they reached reports.",
+        "Led the response to P1 and P2 data incidents with client stakeholders and set up monitoring for repeat failures.",
+        "Led 8 to 10 team members on selected delivery work."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "data-engineering",
+      "group": "Data engineering",
+      "items": [
+        "SQL (CTEs, window functions)",
+        "Python (pandas)",
+        "PySpark",
+        "ELT pipelines",
+        "API integrations",
+        "Incremental loads",
+        "Dimensional modeling",
+        "Git"
+      ]
+    },
+    {
+      "id": "warehouses",
+      "group": "Warehouses and cloud",
+      "items": [
+        "Snowflake",
+        "Databricks",
+        "PostgreSQL",
+        "AWS S3",
+        "Docker"
+      ]
+    },
+    {
+      "id": "data-quality",
+      "group": "Data quality",
+      "items": [
+        "Validation and reconciliation checks",
+        "Monitoring and alerting",
+        "Root cause analysis",
+        "Incident response"
+      ]
+    },
+    {
+      "id": "applied-ai",
+      "group": "Applied AI",
+      "items": [
+        "RAG",
+        "Embeddings",
+        "pgvector",
+        "FAISS",
+        "Hugging Face",
+        "LLM APIs",
+        "Model evaluation",
+        "Claude Code"
+      ]
+    },
+    {
+      "id": "analytics",
+      "group": "Analytics",
+      "items": [
+        "Power BI",
+        "DAX",
+        "R",
+        "scikit-learn",
+        "KPI definitions",
+        "Predictive modeling",
+        "Stakeholder reporting"
+      ]
+    },
+    {
+      "id": "apps",
+      "group": "Apps",
+      "items": [
+        "FastAPI",
+        "Streamlit"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "mindcube",
+      "name": "Mindcube Data Map US",
+      "context": "Team capstone, George Mason University",
+      "oneLine": "A searchable catalog of public health datasets that you can question in plain English.",
+      "problem": "The team wanted one place to search more than 1,300 public CDC and SAMHSA datasets and ask questions about them, instead of searching each data portal by exact name.",
+      "did": [
+        "Built with my capstone team: a catalog of 1,300+ datasets split into 14,000+ text chunks.",
+        "Supports keyword search, semantic search and question answering over the dataset descriptions."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL with pgvector",
+        "OpenAI embeddings",
+        "MinIO",
+        "Docker",
+        "Streamlit"
+      ],
+      "code": {
+        "label": "View the code",
+        "url": "https://github.com/sriya19/alfa8-final-mental-health-platform"
+      }
+    },
+    {
+      "id": "clinical-qa",
+      "name": "Clinical Question Answering",
+      "context": "Course team project, rebuilt as a public demo",
+      "oneLine": "Ask a question about a patient's notes and see the passage that answers it.",
+      "problem": "Clinical notes are long free text. The project asked whether a retrieval system could find the passage that answers a question and show where the answer came from.",
+      "did": [
+        "The original course project used Sentence-BERT (all-MiniLM-L6-v2) for retrieval, FAISS for search and GPT-4 for answers behind a Gradio interface, scored with BERTScore and ROUGE.",
+        "This public version is rebuilt from scratch on notes I wrote myself, so it can be shared openly."
+      ],
+      "stack": [
+        "Python",
+        "Sentence-BERT (all-MiniLM-L6-v2)",
+        "FAISS",
+        "ONNX Runtime"
+      ],
+      "notice": "Rebuilt demo. Every patient and note is made up. Not for medical use."
+    },
+    {
+      "id": "fraud",
+      "name": "Fraud Detection",
+      "context": "Course team project, rebuilt as a public demo",
+      "oneLine": "Score a stream of payments and see why each one was flagged.",
+      "problem": "Fraud is rare, so a model that looks accurate can still miss most of it or bother too many honest customers. The useful question is where to set the threshold.",
+      "did": [
+        "In the course project I worked on exploratory analysis, feature engineering and evaluation. It was designed on Databricks and PySpark with a synthetic bank payments dataset.",
+        "This public version is a rebuild: a PySpark feature pipeline that also runs on a laptop, then logistic regression, random forest and gradient boosting with class weights."
+      ],
+      "stack": [
+        "Python",
+        "PySpark",
+        "scikit-learn"
+      ],
+      "notice": "Rebuild of a course project. All transactions are synthetic."
+    },
+    {
+      "id": "ipl",
+      "name": "IPL Match Outcome Prediction",
+      "context": "Course team project",
+      "oneLine": "Predict the winner of a cricket match before it starts, and be honest about how hard that is.",
+      "problem": "Can you call an IPL match before the first ball from team history, form, venue and the toss?",
+      "did": [
+        "Built with my course team on 1,095 matches from 2008 to 2024.",
+        "The deployed model is a logistic regression that is tested only on seasons it has not seen."
+      ],
+      "stack": [
+        "Python",
+        "pandas",
+        "scikit-learn"
+      ],
+      "results": "About 54 to 55% accuracy on later seasons and a ROC-AUC of about 0.55. Predicting cricket before a match is hard, and the honest test is on future seasons.",
+      "demo": {
+        "label": "Try the demo",
+        "url": "https://sriya19.github.io/IPL-Match-Outcome-Prediction/"
+      },
+      "code": {
+        "label": "View the code",
+        "url": "https://github.com/sriya19/IPL-Match-Outcome-Prediction"
+      }
+    },
+    {
+      "id": "abalone",
+      "name": "Abalone Age Prediction",
+      "context": "Regression on the UCI Abalone dataset",
+      "oneLine": "Estimate the age of an abalone from its size and weight, without cutting the shell.",
+      "problem": "The age of an abalone is found by cutting the shell and counting rings under a microscope. A model that estimates age from simple measurements saves that work.",
+      "did": [
+        "Retrained from scratch on the UCI Abalone dataset with a clean split between training and test data.",
+        "An earlier version of this project scored models on data they had already seen, so only the new numbers are published here."
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "R"
+      ]
+    },
+    {
+      "id": "stone-dash",
+      "name": "Stone Dash",
+      "context": "Founder, Stone Dash LLC",
+      "oneLine": "Software that runs a stone countertop shop from one screen.",
+      "problem": "Countertop shops track orders, contractors and crews across paper, texts and spreadsheets.",
+      "did": [
+        "Founded Stone Dash LLC and built the product: an order board, a contractor ledger and a crew calendar.",
+        "Added AI intake from screenshots, voice notes and role-based access."
+      ],
+      "stack": [
+        "Next.js",
+        "Supabase (PostgreSQL)",
+        "Vercel"
+      ],
+      "demo": {
+        "label": "Visit the live site",
+        "url": "https://stonedash.ai"
+      },
+      "codeNote": "Private code",
+      "flag": "showStoneDash"
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.S. in Data Analytics Engineering",
+      "school": "George Mason University",
+      "dates": "January 2024 to December 2025",
+      "detail": "GPA 3.77"
+    },
+    {
+      "degree": "B.S. in Electronics and Communications Engineering",
+      "school": "SRKR Engineering College",
+      "dates": "May 2020"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Google Project Management",
+      "issuer": "Coursera",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/9J8T07NTS0GR"
+    }
+  ],
+  "intro": {
+    "script": "Hi, I'm Sriya. I'm a data and analytics engineer. I build the pipelines and models that turn messy data into numbers people can trust. I also build AI tools that let you ask that data a question in plain English. Every project below has a demo you can try. Take a look around, and if you like what you see, let's talk."
+  }
+}
