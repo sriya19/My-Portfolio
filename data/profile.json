@@ -8,7 +8,7 @@
   },
   "config": {
     "showStoneDash": false,
-    "codeBase": "https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/"
+    "codeBase": "https://github.com/sriya19/"
   },
   "person": {
     "name": "Sriya Pothula",
@@ -233,7 +233,7 @@
       },
       "code": {
         "label": "View the code",
-        "url": "https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/clinical-qa-demo"
+        "url": "https://github.com/sriya19/clinical-qa-demo"
       },
       "image": {
         "src": "assets/img/project-clinical-qa",
@@ -274,7 +274,7 @@
       },
       "code": {
         "label": "View the code",
-        "url": "https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/fraud-detection-demo"
+        "url": "https://github.com/sriya19/fraud-detection-demo"
       },
       "image": {
         "src": "assets/img/project-fraud",
@@ -344,7 +344,7 @@
       },
       "code": {
         "label": "View the code",
-        "url": "https://github.com/sriya19/My-Portfolio/tree/portfolio-3d/repos/abalone-age-prediction"
+        "url": "https://github.com/sriya19/abalone-age-prediction"
       },
       "image": {
         "src": "assets/img/project-abalone",

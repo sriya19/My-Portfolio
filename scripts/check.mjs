@@ -7,7 +7,7 @@ import path from 'node:path';
 const SKIP_DIRS = new Set(['node_modules', '.git', 'vendor', '__pycache__', '.venv']);
 const TEXT = /\.(html|css|js|mjs|cjs|json|md|txt|xml|vtt|svg|py|sh|csv|yml|yaml|names)$/i;
 // Third-party data kept as published, and generated numbers. Checked for keys and names only.
-const UPSTREAM = [/^repos\/abalone-age-prediction\/data\//, /^demos\/mindcube\/build\/catalog_raw\.json$/, /^package-lock\.json$/, /^demos\/shared\/models\/.*\/vocab\.txt$/];
+const UPSTREAM = [/^demos\/mindcube\/build\/catalog_raw\.json$/, /^package-lock\.json$/, /^demos\/shared\/models\/.*\/vocab\.txt$/];
 const SELF = 'scripts/check.mjs';
 
 async function walk(dir, out = []) {

@@ -1,9 +1,9 @@
 <!--
-  Draft for the GitHub profile README.
-  It goes live only if a public repository named "sriya19" is created and this
-  file is saved there as README.md. Nothing has been created yet.
-  Three links below point to repositories that do not exist yet
-  (clinical-qa-demo, fraud-detection-demo, abalone-age-prediction).
+  The full profile README, with a demo link for every project.
+  The profile repository (github.com/sriya19/sriya19) carries a shorter
+  version until the rebuilt site is published, because four of the demo
+  links below only open once the site is live. At publish, this file
+  replaces README.md there (without this comment).
 -->
 
 # Sriya Pothula

@@ -18,9 +18,15 @@ There is no build step on GitHub Pages. The pages in this repo are served as the
 | `js/assistant.js` | "Ask Sriya's portfolio". Matches a question to a prewritten answer. No model, no network call. |
 | `js/sql-box.js` | The live SQL box in Skills, running SQLite in the browser on a made-up table. |
 | `demos/` | One folder per project demo. Each runs fully in the browser with no key. |
-| `repos/` | Code for the three demos that are waiting for their own repositories. |
 | `vendor/` | Pinned copies of three.js, sql.js, onnxruntime-web and the two fonts. Versions are in `vendor/VERSIONS.json`. |
 | `docs/intro-recording.md` | How to record a better intro clip and drop it in. |
+
+## Project code
+
+The demos for three projects have their own repositories with the training code, results and limits:
+[clinical-qa-demo](https://github.com/sriya19/clinical-qa-demo),
+[fraud-detection-demo](https://github.com/sriya19/fraud-detection-demo) and
+[abalone-age-prediction](https://github.com/sriya19/abalone-age-prediction).
 
 ## Change the content
 
