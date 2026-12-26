@@ -16,7 +16,7 @@ const table = model.threshold_table;
 const testRows = model.metrics.data.test_rows;
 const testFraud = model.metrics.data.test_fraud;
 
-const state = { threshold: model.default_threshold, next: 0, shown: [], selected: null, playing: !calm(), timer: 0 };
+const state = { threshold: model.default_threshold, next: 0, shown: [], selected: null, playing: !calm(), held: false, timer: 0 };
 
 // ---------- Threshold and trade-off ----------
 
@@ -131,7 +131,7 @@ function rowFor2(p, isNew) {
   const selected = state.selected === p;
   const choose = () => { state.selected = p; drawStream(); drawWhy(p); $('streamBody').querySelector('.is-selected .row-btn')?.focus({ preventScroll: true }); };
   const category = p.category.replace('_', ' ');
-  const pick = el('button', { type: 'button', class: 'row-btn', 'aria-pressed': String(selected), 'aria-label': `Explain the ${money(p.amount)} ${category} payment`, text: category });
+  const pick = el('button', { type: 'button', class: 'row-btn', 'data-id': payments.indexOf(p), 'aria-pressed': String(selected), 'aria-label': `Explain the ${money(p.amount)} ${category} payment`, text: category });
   pick.addEventListener('click', (event) => { event.stopPropagation(); choose(); });
   const cell = (props, children) => el('td', { role: 'cell', ...props }, children);
   const tr = el('tr', { role: 'row', class: `${isNew ? 'is-new ' : ''}${selected ? 'is-selected' : ''}` }, [
@@ -154,13 +154,41 @@ function rowFor2(p, isNew) {
 }
 
 function drawStream(newest = null) {
-  $('streamBody').replaceChildren(...state.shown.map((p) => rowFor2(p, p === newest)));
+  // Rows are rebuilt on every change, so keyboard focus is put back on the same payment.
+  const body = $('streamBody');
+  const focused = body.contains(document.activeElement) ? document.activeElement.dataset.id : null;
+  body.replaceChildren(...state.shown.map((p) => rowFor2(p, p === newest)));
+  if (focused != null) body.querySelector(`.row-btn[data-id="${focused}"]`)?.focus({ preventScroll: true });
+  drawCount();
+}
+
+function drawCount() {
   const seen = payments.slice(0, state.next);
   const count = (fn) => seen.filter(fn).length;
   const caught = count((p) => p.fraud && p.result.score >= state.threshold);
   const missed = count((p) => p.fraud && p.result.score < state.threshold);
   const alarms = count((p) => !p.fraud && p.result.score >= state.threshold);
   $('streamCount').textContent = `${seen.length} of ${payments.length} payments so far: ${caught} fraud caught, ${missed} missed, ${alarms} false alarm${alarms === 1 ? '' : 's'}.`;
+}
+
+// The stream waits while the mouse is over it or the keyboard is inside it,
+// so a payment never moves away from under the visitor.
+function hold(on) {
+  if (state.held === on) return;
+  state.held = on;
+  showHold();
+}
+const showHold = () => $('streamWrap').closest('.card').classList.toggle('is-held', state.held && state.playing);
+{
+  const wrap = $('streamWrap');
+  let keyboard = false; // was the last thing the visitor used a key?
+  window.addEventListener('keydown', () => { keyboard = true; }, true);
+  window.addEventListener('pointerdown', () => { keyboard = false; }, true);
+  const focusInside = () => keyboard && wrap.contains(document.activeElement);
+  wrap.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') hold(true); });
+  wrap.addEventListener('pointerleave', () => { if (!focusInside()) hold(false); });
+  wrap.addEventListener('focusin', () => { if (keyboard) hold(true); });
+  wrap.addEventListener('focusout', (event) => { if (!wrap.contains(event.relatedTarget) && !wrap.matches(':hover')) hold(false); });
 }
 
 function step() {
@@ -175,12 +203,13 @@ function step() {
 function schedule() {
   clearTimeout(state.timer);
   if (!state.playing) return;
-  state.timer = setTimeout(() => { step(); schedule(); }, Number($('speed').value));
+  state.timer = setTimeout(() => { if (!state.held) step(); schedule(); }, Number($('speed').value));
 }
 
 function setPlaying(on) {
   state.playing = on;
   $('playButton').textContent = on ? 'Pause' : 'Play';
+  showHold();
   schedule();
 }
 

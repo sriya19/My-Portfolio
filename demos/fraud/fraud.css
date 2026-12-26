@@ -63,6 +63,15 @@
 /* Space is reserved for content that arrives after the data loads, so nothing
    below it jumps. The stream holds 12 payments once it is full. */
 #streamWrap { min-height: 442px; }
+.stream-card { position: relative; }
+/* Shown while the stream waits for the visitor. Sits beside the title, so nothing moves. */
+.stream-card.is-held::after {
+  content: "Waiting while you look";
+  position: absolute; top: clamp(16px, 2vw, 22px); right: clamp(16px, 2vw, 22px);
+  padding: 2px 9px; border-radius: 999px;
+  background: var(--surface-solid); border: 1px solid var(--line-strong);
+  color: var(--muted); font-size: 0.72rem; pointer-events: none;
+}
 #curve { aspect-ratio: 420 / 236; }
 #tradeoff .tile__note { min-height: 2.7em; }
 
