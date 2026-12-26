@@ -17,25 +17,25 @@
     "location": "Aldie, Virginia",
     "openTo": "Open to relocation, remote and hybrid",
     "availability": "Can start within one week",
-    "experienceYears": "nearly four years",
+    "experienceYears": "more than four years",
     "email": "sriyasriya569@gmail.com",
     "linkedin": "https://www.linkedin.com/in/sriyapothula",
     "github": "https://github.com/sriya19",
     "resume": "Sriya_Pothula_Resume.pdf"
   },
-  "about": "I'm a data and analytics engineer with nearly four years of experience across SAP, sales, inventory and public health data. At Infosys I built Python, PySpark and SQL pipelines for global clients and led the response when data broke. At Top Marble & Granite I owned the Snowflake models and Power BI dashboards that leadership used to plan. I also evaluate frontier AI models and build search and question answering tools of my own. I have a master's in Data Analytics Engineering from George Mason University.",
+  "about": "I'm a data and analytics engineer with more than four years of experience across SAP, sales, inventory and public health data. At Infosys I built Python, PySpark and SQL pipelines for global clients and led the response when data broke. At Top Marble & Granite I own the Snowflake models and Power BI dashboards that leadership uses to plan. I also evaluate frontier AI models and build search and question answering tools of my own. I have a master's in Data Analytics Engineering from George Mason University.",
   "experience": [
     {
       "id": "tmg-analyst",
       "company": "Top Marble & Granite",
       "role": "Data Analyst",
       "location": "Chantilly, VA",
-      "dates": "April 2026 to December 2026",
+      "dates": "April 2026 to Present",
       "stage": "Model",
       "bullets": [
-        "Owned SQL pipelines and dimensional models in Snowflake that combined sales, inventory and procurement data and replaced manual spreadsheet reporting.",
-        "Delivered Power BI dashboards on revenue, margins and inventory that leadership used to plan during a period of 33% revenue growth.",
-        "Explained the numbers to owners and sales staff who are not technical."
+        "Own SQL pipelines and dimensional models in Snowflake that combine sales, inventory and procurement data and replaced manual spreadsheet reporting.",
+        "Deliver Power BI dashboards on revenue, margins and inventory that leadership uses to plan during a period of 33% revenue growth.",
+        "Explain the numbers to owners and sales staff who are not technical."
       ]
     },
     {
@@ -55,7 +55,7 @@
       "company": "Top Marble & Granite",
       "role": "Data Analyst Intern",
       "location": "Chantilly, VA",
-      "dates": "September 2025 to December 2025",
+      "dates": "August 2025 to December 2025",
       "stage": "Report",
       "bullets": [
         "Built SQL data models and reporting workflows across inventory, procurement and project data, which cut manual aggregation."
@@ -82,7 +82,7 @@
       "group": "Data engineering",
       "items": [
         "SQL (CTEs, window functions)",
-        "Python (pandas)",
+        "Python (pandas, NumPy)",
         "PySpark",
         "ELT pipelines",
         "API integrations",
@@ -97,9 +97,12 @@
       "items": [
         "Snowflake",
         "Databricks",
+        "BigQuery",
         "PostgreSQL",
+        "Supabase",
         "AWS S3",
-        "Docker"
+        "Docker",
+        "Vercel"
       ]
     },
     {
@@ -121,7 +124,9 @@
         "pgvector",
         "FAISS",
         "Hugging Face",
+        "SBERT",
         "LLM APIs",
+        "MCP",
         "Model evaluation",
         "Claude Code"
       ]
@@ -132,6 +137,7 @@
       "items": [
         "Power BI",
         "DAX",
+        "Excel VBA",
         "R",
         "scikit-learn",
         "KPI definitions",
@@ -144,7 +150,8 @@
       "group": "Apps",
       "items": [
         "FastAPI",
-        "Streamlit"
+        "Streamlit",
+        "Next.js"
       ]
     }
   ],
@@ -469,7 +476,7 @@
           "why hire",
           "strengths"
         ],
-        "answer": "Sriya Pothula is a data and analytics engineer with nearly four years of experience across SAP, sales, inventory and public health data. She builds the pipelines, models and dashboards that turn messy data into decisions, and AI search tools people can question in plain English. She has a master's in Data Analytics Engineering from George Mason University.",
+        "answer": "Sriya Pothula is a data and analytics engineer with more than four years of experience across SAP, sales, inventory and public health data. She builds the pipelines, models and dashboards that turn messy data into decisions, and AI search tools people can question in plain English. She has a master's in Data Analytics Engineering from George Mason University.",
         "next": [
           "What is her current role?",
           "What are her top skills?",
@@ -495,7 +502,7 @@
           "current title",
           "title"
         ],
-        "answer": "Sriya is an AI Trainer at Handshake AI on a part-time contract, where she evaluates frontier AI models. Her most recent full-time role was Data Analyst at Top Marble & Granite, from April 2026 to December 2026. She can start a new role within one week.",
+        "answer": "Sriya is a Data Analyst at Top Marble & Granite, a role she has held since April 2026. She is also an AI Trainer at Handshake AI on a part-time contract, where she evaluates frontier AI models. She can start a new role within one week.",
         "next": [
           "What did she do at Top Marble & Granite?",
           "What does she do at Handshake AI?",
@@ -515,7 +522,7 @@
           "level",
           "experienced"
         ],
-        "answer": "Nearly four years. She was a Senior Data Engineer at Infosys from March 2021 to December 2023, then worked at Top Marble & Granite as a Data Analyst Intern in 2025 and as a Data Analyst in 2026, alongside part-time AI evaluation work at Handshake AI.",
+        "answer": "More than four years. She was a Senior Data Engineer at Infosys from March 2021 to December 2023, was a Data Analyst Intern at Top Marble & Granite in 2025, and has been a Data Analyst there since April 2026, alongside part-time AI evaluation work at Handshake AI.",
         "next": [
           "Tell me about her time at Infosys",
           "What is her current role?",
@@ -539,7 +546,7 @@
           "roles",
           "positions"
         ],
-        "answer": "Newest first: Data Analyst at Top Marble & Granite (April 2026 to December 2026), AI Trainer at Handshake AI on a part-time contract (April 2026 to present), Data Analyst Intern at Top Marble & Granite (September 2025 to December 2025), and Senior Data Engineer on the SAP platform at Infosys (March 2021 to December 2023).",
+        "answer": "Newest first: Data Analyst at Top Marble & Granite (April 2026 to present), AI Trainer at Handshake AI on a part-time contract (April 2026 to present), Data Analyst Intern at Top Marble & Granite (August 2025 to December 2025), and Senior Data Engineer on the SAP platform at Infosys (March 2021 to December 2023).",
         "action": {
           "section": "experience"
         },
@@ -560,7 +567,7 @@
           "data analyst",
           "analyst"
         ],
-        "answer": "At Top Marble & Granite in Chantilly, Virginia, Sriya was a Data Analyst from April 2026 to December 2026. She owned the SQL pipelines and dimensional models in Snowflake that combined sales, inventory and procurement data and replaced manual spreadsheet reporting. She delivered Power BI dashboards on revenue, margins and inventory that leadership used to plan during a period of 33% revenue growth, and explained the numbers to owners and sales staff who are not technical. She first joined as a Data Analyst Intern from September 2025 to December 2025.",
+        "answer": "At Top Marble & Granite in Chantilly, Virginia, Sriya has been a Data Analyst since April 2026. She owns the SQL pipelines and dimensional models in Snowflake that combine sales, inventory and procurement data and replaced manual spreadsheet reporting. She delivers Power BI dashboards on revenue, margins and inventory that leadership uses to plan during a period of 33% revenue growth, and explains the numbers to owners and sales staff who are not technical. She first joined as a Data Analyst Intern from August 2025 to December 2025.",
         "action": {
           "section": "experience"
         },
@@ -577,7 +584,7 @@
           "intern",
           "internship"
         ],
-        "answer": "From September 2025 to December 2025 Sriya was a Data Analyst Intern at Top Marble & Granite. She built SQL data models and reporting workflows across inventory, procurement and project data, which cut manual aggregation. She returned as a Data Analyst in April 2026.",
+        "answer": "From August 2025 to December 2025 Sriya was a Data Analyst Intern at Top Marble & Granite. She built SQL data models and reporting workflows across inventory, procurement and project data, which cut manual aggregation. She returned as a Data Analyst in April 2026.",
         "action": {
           "section": "experience"
         },
@@ -654,7 +661,7 @@
           "stakeholder",
           "communication"
         ],
-        "answer": "Yes. At Infosys she led 8 to 10 team members on selected delivery work and led the response to P1 and P2 data incidents with client stakeholders. At Top Marble & Granite she explained the numbers to owners and sales staff who are not technical.",
+        "answer": "Yes. At Infosys she led 8 to 10 team members on selected delivery work and led the response to P1 and P2 data incidents with client stakeholders. At Top Marble & Granite she explains the numbers to owners and sales staff who are not technical.",
         "next": [
           "Tell me about her time at Infosys",
           "How does she handle data quality?",
@@ -677,7 +684,7 @@
           "proud",
           "biggest"
         ],
-        "answer": "Two results she can point to: at Infosys her pipelines saved about 30 hours of manual work a week, and at Top Marble & Granite her Power BI dashboards were used by leadership to plan during a period of 33% revenue growth.",
+        "answer": "Two results she can point to: at Infosys her pipelines saved about 30 hours of manual work a week, and at Top Marble & Granite her Power BI dashboards are used by leadership to plan during a period of 33% revenue growth.",
         "next": [
           "Tell me about her time at Infosys",
           "What did she do at Top Marble & Granite?",
@@ -726,7 +733,7 @@
           "expertise",
           "top skills"
         ],
-        "answer": "Her core tools are SQL, Python and PySpark for pipelines; Snowflake, Databricks, PostgreSQL and AWS S3 for storage; Power BI and DAX for reporting; and RAG, embeddings, pgvector and FAISS for AI search. The Skills section lists all of them by group.",
+        "answer": "Her core tools are SQL, Python and PySpark for pipelines; Snowflake, Databricks, BigQuery, PostgreSQL and AWS S3 for storage; Power BI and DAX for reporting; and RAG, embeddings, pgvector and FAISS for AI search. The Skills section lists all of them by group.",
         "action": {
           "section": "skills"
         },
@@ -750,7 +757,7 @@
           "data model",
           "star schema"
         ],
-        "answer": "Yes. At Top Marble & Granite she owned the SQL pipelines and dimensional models in Snowflake that combined sales, inventory and procurement data and replaced manual spreadsheet reporting.",
+        "answer": "Yes. At Top Marble & Granite she owns the SQL pipelines and dimensional models in Snowflake that combine sales, inventory and procurement data and replaced manual spreadsheet reporting.",
         "next": [
           "What Power BI work has she done?",
           "How strong is her SQL?",
@@ -790,9 +797,11 @@
           "bigquery",
           "redshift",
           "docker",
-          "containers"
+          "containers",
+          "supabase",
+          "vercel"
         ],
-        "answer": "Her cloud work is on AWS S3, with Snowflake and Databricks as her cloud data platforms. She also uses Docker and PostgreSQL. If a cloud service is not in that list, she does not claim it.",
+        "answer": "Her cloud work is on AWS S3, with Snowflake, Databricks and BigQuery as her cloud data platforms. She also uses Supabase, Vercel, Docker and PostgreSQL. If a cloud service is not in that list, she does not claim it.",
         "next": [
           "Does she have Snowflake experience?",
           "Does she know PySpark and Databricks?",
@@ -817,9 +826,10 @@
           "typescript",
           "javascript",
           "scala",
-          "r"
+          "r",
+          "numpy"
         ],
-        "answer": "Python is her main language, with pandas and PySpark. She built Python pipelines at Infosys and uses Python with FastAPI, Streamlit and scikit-learn in her projects. Her other languages are SQL, R and DAX. If a language is not in that list, she does not claim it.",
+        "answer": "Python is her main language, with pandas, NumPy and PySpark. She built Python pipelines at Infosys and uses Python with FastAPI, Streamlit and scikit-learn in her projects. Her other languages are SQL, R and DAX. If a language is not in that list, she does not claim it.",
         "next": [
           "How strong is her SQL?",
           "Does she know PySpark and Databricks?",
@@ -843,7 +853,7 @@
           "postgresql",
           "rdbms"
         ],
-        "answer": "SQL is a daily tool for her, including CTEs and window functions. She owned SQL pipelines and dimensional models in Snowflake at Top Marble & Granite, built SQL pipelines at Infosys, and uses PostgreSQL in her projects. There is a live SQL box in the Skills section if you want to run a query yourself.",
+        "answer": "SQL is a daily tool for her, including CTEs and window functions. She owns SQL pipelines and dimensional models in Snowflake at Top Marble & Granite, built SQL pipelines at Infosys, and uses PostgreSQL in her projects. There is a live SQL box in the Skills section if you want to run a query yourself.",
         "action": {
           "section": "skills"
         },
@@ -870,9 +880,14 @@
           "kpi",
           "kpis",
           "tableau",
-          "looker"
+          "looker",
+          "excel",
+          "vba",
+          "excel vba",
+          "spreadsheet",
+          "spreadsheets"
         ],
-        "answer": "Power BI is the reporting tool she uses, with DAX. At Top Marble & Granite she delivered Power BI dashboards on revenue, margins and inventory that leadership used to plan during a period of 33% revenue growth. She also defines KPIs and reports to stakeholders who are not technical.",
+        "answer": "Power BI is the reporting tool she uses, with DAX. At Top Marble & Granite she delivers Power BI dashboards on revenue, margins and inventory that leadership uses to plan during a period of 33% revenue growth. She also defines KPIs, reports to stakeholders who are not technical, and automates Excel work with VBA.",
         "next": [
           "Does she have Snowflake experience?",
           "What did she do at Top Marble & Granite?",
@@ -906,9 +921,12 @@
           "claude",
           "openai",
           "chatbot",
-          "agents"
+          "agents",
+          "sbert",
+          "mcp",
+          "model context protocol"
         ],
-        "answer": "Her applied AI work covers RAG, embeddings, pgvector, FAISS, Hugging Face, LLM APIs and model evaluation. She built keyword search, semantic search and question answering in the Mindcube capstone, built retrieval for the Clinical Question Answering project, and evaluates frontier AI models at Handshake AI.",
+        "answer": "Her applied AI work covers RAG, embeddings, pgvector, FAISS, Hugging Face, SBERT, MCP, LLM APIs and model evaluation. She built keyword search, semantic search and question answering in the Mindcube capstone, built retrieval for the Clinical Question Answering project, and evaluates frontier AI models at Handshake AI.",
         "next": [
           "Tell me about Mindcube",
           "Tell me about the clinical question answering project",
@@ -989,9 +1007,11 @@
           "integrations",
           "fastapi",
           "streamlit",
-          "git"
+          "git",
+          "nextjs",
+          "next js"
         ],
-        "answer": "Pipelines are the core of her work. At Infosys she built Python, PySpark and SQL pipelines for high-volume SAP data, and at Top Marble & Granite she owned SQL pipelines in Snowflake. Her data engineering skills are ELT pipelines, API integrations, incremental loads, dimensional modeling and Git. For apps she uses FastAPI and Streamlit.",
+        "answer": "Pipelines are the core of her work. At Infosys she built Python, PySpark and SQL pipelines for high-volume SAP data, and at Top Marble & Granite she owns SQL pipelines in Snowflake. Her data engineering skills are ELT pipelines, API integrations, incremental loads, dimensional modeling and Git. For apps she uses FastAPI, Streamlit and Next.js.",
         "next": [
           "How does she handle data quality?",
           "Has she used Airflow?",
