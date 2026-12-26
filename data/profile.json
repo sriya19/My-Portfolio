@@ -1,0 +1,1378 @@
+{
+  "meta": {
+    "title": "Sriya Pothula | Data and Analytics Engineer",
+    "description": "Sriya Pothula is a data and analytics engineer. She builds pipelines, models and dashboards that turn messy data into decisions, and AI search tools people can question in plain English. Every project has a working demo.",
+    "url": "https://sriya19.github.io/My-Portfolio/",
+    "shareImage": "assets/img/share.jpg",
+    "shareImageAlt": "Glowing data points forming a connected structure on a deep navy background, with the name Sriya Pothula"
+  },
+  "config": {
+    "showStoneDash": false,
+    "codeBase": "https://github.com/sriya19/"
+  },
+  "person": {
+    "name": "Sriya Pothula",
+    "headline": "Data and Analytics Engineer | Applied AI",
+    "tagline": "I build the pipelines, models and dashboards that turn messy data into decisions, and AI search tools people can question in plain English.",
+    "location": "Aldie, Virginia",
+    "openTo": "Open to relocation, remote and hybrid",
+    "availability": "Can start within one week",
+    "experienceYears": "more than four years",
+    "email": "sriyasriya569@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/sriyapothula",
+    "github": "https://github.com/sriya19",
+    "resume": "Sriya_Pothula_Resume.pdf"
+  },
+  "about": "I'm a data and analytics engineer with more than four years of experience across SAP, sales, inventory and public health data. At Infosys I built Python, PySpark and SQL pipelines for global clients and led the response when data broke. At Top Marble & Granite I own the Snowflake models and Power BI dashboards that leadership uses to plan. I also evaluate frontier AI models and build search and question answering tools of my own. I have a master's in Data Analytics Engineering from George Mason University.",
+  "experience": [
+    {
+      "id": "tmg-analyst",
+      "company": "Top Marble & Granite",
+      "role": "Data Analyst",
+      "location": "Chantilly, VA",
+      "dates": "April 2026 to Present",
+      "stage": "Model",
+      "bullets": [
+        "Own SQL pipelines and dimensional models in Snowflake that combine sales, inventory and procurement data and replaced manual spreadsheet reporting.",
+        "Deliver Power BI dashboards on revenue, margins and inventory that leadership uses to plan during a period of 33% revenue growth.",
+        "Explain the numbers to owners and sales staff who are not technical."
+      ]
+    },
+    {
+      "id": "handshake",
+      "company": "Handshake AI",
+      "role": "AI Trainer (part-time contract)",
+      "location": "Remote",
+      "dates": "April 2026 to Present",
+      "stage": "Evaluate",
+      "bullets": [
+        "Evaluate frontier AI models on multi-step reasoning, visual reasoning and tool use tasks.",
+        "Write ground truth answers and document the patterns behind model failures."
+      ]
+    },
+    {
+      "id": "tmg-intern",
+      "company": "Top Marble & Granite",
+      "role": "Data Analyst Intern",
+      "location": "Chantilly, VA",
+      "dates": "August 2025 to December 2025",
+      "stage": "Report",
+      "bullets": [
+        "Built SQL data models and reporting workflows across inventory, procurement and project data, which cut manual aggregation."
+      ]
+    },
+    {
+      "id": "infosys",
+      "company": "Infosys",
+      "role": "Senior Data Engineer, SAP Platform",
+      "location": "Hyderabad, India",
+      "dates": "March 2021 to December 2023",
+      "stage": "Pipeline",
+      "bullets": [
+        "Built Python, PySpark and SQL pipelines for high-volume order, shipment and freight data across SAP SD, TM and S/4HANA, saving about 30 hours of manual work a week.",
+        "Built data quality checks that caught missing keys, duplicates and failed transactions before they reached reports.",
+        "Led the response to P1 and P2 data incidents with client stakeholders and set up monitoring for repeat failures.",
+        "Led 8 to 10 team members on selected delivery work."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "data-engineering",
+      "group": "Data engineering",
+      "items": [
+        "SQL (CTEs, window functions)",
+        "Python (pandas, NumPy)",
+        "PySpark",
+        "ELT pipelines",
+        "API integrations",
+        "Incremental loads",
+        "Dimensional modeling",
+        "Git"
+      ]
+    },
+    {
+      "id": "warehouses",
+      "group": "Warehouses and cloud",
+      "items": [
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "PostgreSQL",
+        "Supabase",
+        "AWS S3",
+        "Docker",
+        "Vercel"
+      ]
+    },
+    {
+      "id": "data-quality",
+      "group": "Data quality",
+      "items": [
+        "Validation and reconciliation checks",
+        "Monitoring and alerting",
+        "Root cause analysis",
+        "Incident response"
+      ]
+    },
+    {
+      "id": "applied-ai",
+      "group": "Applied AI",
+      "items": [
+        "RAG",
+        "Embeddings",
+        "pgvector",
+        "FAISS",
+        "Hugging Face",
+        "SBERT",
+        "LLM APIs",
+        "MCP",
+        "Model evaluation",
+        "Claude Code"
+      ]
+    },
+    {
+      "id": "analytics",
+      "group": "Analytics",
+      "items": [
+        "Power BI",
+        "DAX",
+        "Excel VBA",
+        "R",
+        "scikit-learn",
+        "KPI definitions",
+        "Predictive modeling",
+        "Stakeholder reporting"
+      ]
+    },
+    {
+      "id": "apps",
+      "group": "Apps",
+      "items": [
+        "FastAPI",
+        "Streamlit",
+        "Next.js"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "mindcube",
+      "name": "Mindcube Data Map US",
+      "context": "Team capstone, George Mason University",
+      "oneLine": "A searchable catalog of public health datasets that you can question in plain English.",
+      "problem": "The team wanted one place to search more than 1,300 public CDC and SAMHSA datasets and ask questions about them, instead of searching each data portal by exact name.",
+      "did": [
+        "Built with my capstone team: a catalog of 1,300+ datasets split into 14,000+ text chunks.",
+        "Supports keyword search, semantic search and question answering over the dataset descriptions.",
+        "The demo on this site is a small public sample that never sleeps: 344 CDC dataset records with keyword search, search by meaning and a 3D map where similar datasets sit together."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL with pgvector",
+        "OpenAI embeddings",
+        "MinIO",
+        "Docker",
+        "Streamlit"
+      ],
+      "code": {
+        "label": "View the code",
+        "url": "https://github.com/sriya19/alfa8-final-mental-health-platform"
+      },
+      "terms": [
+        "mindcube",
+        "capstone",
+        "data map",
+        "datamap",
+        "catalog",
+        "mental health",
+        "public health",
+        "cdc",
+        "samhsa",
+        "alfa8",
+        "health data",
+        "dataset search"
+      ],
+      "demo": {
+        "label": "Try the demo",
+        "url": "demos/mindcube/"
+      },
+      "image": {
+        "src": "assets/img/project-mindcube",
+        "alt": "Mindcube demo showing a search box, a 3D map of dataset points with the matches lit up, and the selected dataset"
+      }
+    },
+    {
+      "id": "clinical-qa",
+      "name": "Clinical Question Answering",
+      "context": "Course team project, rebuilt as a public demo",
+      "oneLine": "Ask a question about a patient's notes and see the passage that answers it.",
+      "problem": "Clinical notes are long free text. The project asked whether a retrieval system could find the passage that answers a question and show where the answer came from.",
+      "did": [
+        "The original course project used Sentence-BERT (all-MiniLM-L6-v2) for retrieval, FAISS for search and GPT-4 for answers behind a Gradio interface, scored with BERTScore and ROUGE.",
+        "This public version is rebuilt from scratch on 48 notes I wrote myself: a retrieval pipeline in Python with FAISS, an evaluation script, and a demo that quotes the answer from the notes and says so when it cannot find one."
+      ],
+      "stack": [
+        "Python",
+        "ONNX Runtime",
+        "FAISS",
+        "Sentence embeddings (gte-small)",
+        "JavaScript"
+      ],
+      "notice": "Rebuilt demo. Every patient and note is made up. Not for medical use.",
+      "terms": [
+        "clinical",
+        "question answering",
+        "clinical qa",
+        "patient",
+        "patients",
+        "notes",
+        "medical",
+        "healthcare",
+        "sbert",
+        "sentence-bert"
+      ],
+      "results": "On 312 questions with known answers, the right passage came first 73% of the time and within the top three 89% of the time. Keyword search alone managed 49%. The original project's embedding model scored 57% on the same test, so the rebuild uses a different small model.",
+      "demo": {
+        "label": "Try the demo",
+        "url": "demos/clinical-qa/"
+      },
+      "code": {
+        "label": "View the code",
+        "url": "https://github.com/sriya19/clinical-qa-demo"
+      },
+      "image": {
+        "src": "assets/img/project-clinical-qa",
+        "alt": "Clinical question answering demo showing a question, the quoted answer and ranked passages with the supporting sentence highlighted"
+      }
+    },
+    {
+      "id": "fraud",
+      "name": "Fraud Detection",
+      "context": "Course team project, rebuilt as a public demo",
+      "oneLine": "Score a stream of payments and see why each one was flagged.",
+      "problem": "Fraud is rare, so a model that looks accurate can still miss most of it or bother too many honest customers. The useful question is where to set the threshold.",
+      "did": [
+        "In the course project I worked on exploratory analysis, feature engineering and evaluation. It was designed on Databricks and PySpark with a synthetic bank payments dataset.",
+        "This public version is a rebuild: a PySpark feature pipeline that also runs on a laptop, then logistic regression, random forest and gradient boosting with class weights."
+      ],
+      "stack": [
+        "Python",
+        "PySpark",
+        "scikit-learn",
+        "JavaScript"
+      ],
+      "notice": "Rebuild of a course project. All transactions are synthetic.",
+      "terms": [
+        "fraud",
+        "fraud detection",
+        "payments",
+        "payment",
+        "transactions",
+        "transaction",
+        "anomaly",
+        "outlier"
+      ],
+      "results": "On the last 15% of days (48,756 payments, 521 of them fraud), gradient boosting reached a PR-AUC of 0.75, with precision 0.89 and recall 0.56 at a threshold chosen on earlier data. Random forest scored 0.74 and logistic regression 0.59.",
+      "demo": {
+        "label": "Try the demo",
+        "url": "demos/fraud/"
+      },
+      "code": {
+        "label": "View the code",
+        "url": "https://github.com/sriya19/fraud-detection-demo"
+      },
+      "image": {
+        "src": "assets/img/project-fraud",
+        "alt": "Fraud demo showing a stream of scored payments, a threshold slider and a precision and recall curve"
+      }
+    },
+    {
+      "id": "ipl",
+      "name": "IPL Match Outcome Prediction",
+      "context": "Course team project",
+      "oneLine": "Predict the winner of a cricket match before it starts, and be honest about how hard that is.",
+      "problem": "Can you call an IPL match before the first ball from team history, form, venue and the toss?",
+      "did": [
+        "Built with my course team on 1,095 matches from 2008 to 2024. The 1,076 that had a winner were used.",
+        "Every input is built only from earlier matches, and the model is tested only on later matches it has not seen.",
+        "The demo adds a head-to-head view and a note on what I learned about leakage."
+      ],
+      "stack": [
+        "Python",
+        "pandas",
+        "scikit-learn"
+      ],
+      "results": "About 54% accuracy on later matches and a ROC-AUC of 0.55. A coin gets 50%. Across the five test blocks, accuracy ran from 45% to 60%, so this is a small edge and the page says so.",
+      "demo": {
+        "label": "Try the demo",
+        "url": "https://sriya19.github.io/IPL-Match-Outcome-Prediction/"
+      },
+      "code": {
+        "label": "View the code",
+        "url": "https://github.com/sriya19/IPL-Match-Outcome-Prediction"
+      },
+      "terms": [
+        "ipl",
+        "cricket",
+        "match",
+        "match outcome",
+        "sports"
+      ]
+    },
+    {
+      "id": "abalone",
+      "name": "Abalone Age Prediction",
+      "context": "Regression on the UCI Abalone dataset (CC BY 4.0)",
+      "oneLine": "Estimate the age of an abalone from its size and weight, without cutting the shell.",
+      "problem": "The age of an abalone is found by cutting the shell and counting rings under a microscope. A model that estimates age from simple measurements saves that work.",
+      "did": [
+        "Retrained from scratch on the UCI Abalone dataset with a clean split: one fifth of the shells were set aside before any training.",
+        "Compared linear regression, a support vector machine, a random forest and gradient boosting, then exported the tree model to run in the browser.",
+        "An earlier version of this project scored models on data they had already seen, so only the new numbers are published here."
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "JavaScript",
+        "three.js"
+      ],
+      "terms": [
+        "abalone",
+        "shell",
+        "age prediction",
+        "uci"
+      ],
+      "results": "On 835 held-out shells the models explain a bit more than half of the variation in age (R² 0.55 to 0.58) and are typically off by about 1.5 years. The error is about one year for young shells and two years for shells over 12.",
+      "demo": {
+        "label": "Try the demo",
+        "url": "demos/abalone/"
+      },
+      "code": {
+        "label": "View the code",
+        "url": "https://github.com/sriya19/abalone-age-prediction"
+      },
+      "image": {
+        "src": "assets/img/project-abalone",
+        "alt": "Abalone demo showing measurement sliders, a predicted age of 11.6 years and a 3D shell"
+      }
+    },
+    {
+      "id": "stone-dash",
+      "name": "Stone Dash",
+      "context": "Founder, Stone Dash LLC",
+      "oneLine": "Software that runs a stone countertop shop from one screen.",
+      "problem": "Countertop shops track orders, contractors and crews across paper, texts and spreadsheets.",
+      "did": [
+        "Founded Stone Dash LLC and built the product: an order board, a contractor ledger and a crew calendar.",
+        "Added AI intake from screenshots, voice notes and role-based access."
+      ],
+      "stack": [
+        "Next.js",
+        "Supabase (PostgreSQL)",
+        "Vercel"
+      ],
+      "demo": {
+        "label": "Visit the live site",
+        "url": "https://stonedash.ai"
+      },
+      "codeNote": "Private code",
+      "flag": "showStoneDash",
+      "terms": [
+        "stone dash",
+        "stonedash",
+        "startup",
+        "founder",
+        "countertop",
+        "product",
+        "saas"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.S. in Data Analytics Engineering",
+      "school": "George Mason University",
+      "dates": "January 2024 to December 2025",
+      "detail": "GPA 3.77"
+    },
+    {
+      "degree": "B.S. in Electronics and Communications Engineering",
+      "school": "SRKR Engineering College",
+      "dates": "May 2020"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Google Project Management",
+      "issuer": "Coursera",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/9J8T07NTS0GR"
+    }
+  ],
+  "intro": {
+    "script": "Hi, I'm Sriya. I'm a data and analytics engineer. I build the pipelines and models that turn messy data into numbers people can trust. I also build AI tools that let you ask that data a question in plain English. Every project below has a demo you can try. Take a look around, and if you like what you see, let's talk."
+  },
+  "assistant": {
+    "title": "Ask Sriya's portfolio",
+    "note": "Prewritten answers from her resume and projects. Nothing is generated.",
+    "greeting": "Hi. I can answer common questions about Sriya's experience, skills and projects. My answers are prewritten, so if I don't know something I will say so.",
+    "fallback": "I don't have a prewritten answer for that. The best person to ask is Sriya: {email}.",
+    "suggestions": [
+      "Who is Sriya?",
+      "Which cloud platforms has she used?",
+      "Show me the fraud project"
+    ],
+    "intents": [
+      {
+        "id": "direct",
+        "weight": 9,
+        "terms": [
+          "salary",
+          "pay",
+          "pay range",
+          "compensation",
+          "wage",
+          "ctc",
+          "expected salary",
+          "visa",
+          "sponsorship",
+          "sponsor",
+          "h1b",
+          "h-1b",
+          "opt",
+          "stem opt",
+          "work authorization",
+          "authorization",
+          "authorized",
+          "citizen",
+          "citizenship",
+          "green card",
+          "immigration",
+          "work permit"
+        ],
+        "answer": "That's best answered by Sriya directly. You can reach her at {email}.",
+        "next": [
+          "How do I contact her?",
+          "Is she open to relocation?",
+          "When can she start?"
+        ]
+      },
+      {
+        "id": "who",
+        "terms": [
+          "who",
+          "who is",
+          "introduce",
+          "introduction",
+          "summary",
+          "overview",
+          "background",
+          "bio",
+          "about her",
+          "herself",
+          "profile",
+          "good fit",
+          "why hire",
+          "strengths"
+        ],
+        "answer": "Sriya Pothula is a data and analytics engineer with more than four years of experience across SAP, sales, inventory and public health data. She builds the pipelines, models and dashboards that turn messy data into decisions, and AI search tools people can question in plain English. She has a master's in Data Analytics Engineering from George Mason University.",
+        "next": [
+          "What is her current role?",
+          "What are her top skills?",
+          "Which projects can I try?"
+        ]
+      },
+      {
+        "id": "current-role",
+        "terms": [
+          "current",
+          "currently",
+          "current role",
+          "current job",
+          "right now",
+          "now",
+          "today",
+          "latest",
+          "most recent",
+          "recent role",
+          "present",
+          "employed",
+          "working now",
+          "current title",
+          "title"
+        ],
+        "answer": "Sriya is a Data Analyst at Top Marble & Granite, a role she has held since April 2026. She is also an AI Trainer at Handshake AI on a part-time contract, where she evaluates frontier AI models. She can start a new role within one week.",
+        "next": [
+          "What did she do at Top Marble & Granite?",
+          "What does she do at Handshake AI?",
+          "When can she start?"
+        ]
+      },
+      {
+        "id": "years",
+        "terms": [
+          "years",
+          "year",
+          "how long",
+          "how many years",
+          "years of experience",
+          "seniority",
+          "senior",
+          "level",
+          "experienced"
+        ],
+        "answer": "More than four years. She was a Senior Data Engineer at Infosys from March 2021 to December 2023, was a Data Analyst Intern at Top Marble & Granite in 2025, and has been a Data Analyst there since April 2026, alongside part-time AI evaluation work at Handshake AI.",
+        "next": [
+          "Tell me about her time at Infosys",
+          "What is her current role?",
+          "What is her education?"
+        ]
+      },
+      {
+        "id": "experience",
+        "terms": [
+          "experience",
+          "work history",
+          "history",
+          "jobs",
+          "job",
+          "career",
+          "employers",
+          "employer",
+          "companies",
+          "company",
+          "worked",
+          "roles",
+          "positions"
+        ],
+        "answer": "Newest first: Data Analyst at Top Marble & Granite (April 2026 to present), AI Trainer at Handshake AI on a part-time contract (April 2026 to present), Data Analyst Intern at Top Marble & Granite (August 2025 to December 2025), and Senior Data Engineer on the SAP platform at Infosys (March 2021 to December 2023).",
+        "action": {
+          "section": "experience"
+        },
+        "next": [
+          "Tell me about her time at Infosys",
+          "What did she do at Top Marble & Granite?",
+          "What does she do at Handshake AI?"
+        ]
+      },
+      {
+        "id": "job-tmg",
+        "weight": 4,
+        "terms": [
+          "top marble",
+          "marble",
+          "granite",
+          "tmg",
+          "data analyst",
+          "analyst"
+        ],
+        "answer": "At Top Marble & Granite in Chantilly, Virginia, Sriya has been a Data Analyst since April 2026. She owns the SQL pipelines and dimensional models in Snowflake that combine sales, inventory and procurement data and replaced manual spreadsheet reporting. She delivers Power BI dashboards on revenue, margins and inventory that leadership uses to plan during a period of 33% revenue growth, and explains the numbers to owners and sales staff who are not technical. She first joined as a Data Analyst Intern from August 2025 to December 2025.",
+        "action": {
+          "section": "experience"
+        },
+        "next": [
+          "Does she have Snowflake experience?",
+          "What Power BI work has she done?",
+          "Tell me about her time at Infosys"
+        ]
+      },
+      {
+        "id": "job-intern",
+        "weight": 4,
+        "terms": [
+          "intern",
+          "internship"
+        ],
+        "answer": "From August 2025 to December 2025 Sriya was a Data Analyst Intern at Top Marble & Granite. She built SQL data models and reporting workflows across inventory, procurement and project data, which cut manual aggregation. She returned as a Data Analyst in April 2026.",
+        "action": {
+          "section": "experience"
+        },
+        "next": [
+          "What did she do at Top Marble & Granite?",
+          "Does she have Snowflake experience?",
+          "What is her education?"
+        ]
+      },
+      {
+        "id": "job-handshake",
+        "weight": 4,
+        "terms": [
+          "handshake",
+          "handshake ai",
+          "ai trainer",
+          "trainer",
+          "frontier",
+          "evaluate models",
+          "model evaluation",
+          "ground truth"
+        ],
+        "answer": "At Handshake AI, Sriya is an AI Trainer on a part-time remote contract that started in April 2026. She evaluates frontier AI models on multi-step reasoning, visual reasoning and tool use tasks, writes ground truth answers, and documents the patterns behind model failures.",
+        "action": {
+          "section": "experience"
+        },
+        "next": [
+          "What AI work has she done?",
+          "What is her current role?",
+          "Tell me about her time at Infosys"
+        ]
+      },
+      {
+        "id": "job-infosys",
+        "weight": 4,
+        "terms": [
+          "infosys",
+          "sap",
+          "s/4hana",
+          "s4hana",
+          "hana",
+          "senior data engineer",
+          "data engineer",
+          "freight",
+          "shipment",
+          "hyderabad",
+          "india"
+        ],
+        "answer": "At Infosys in Hyderabad, India, Sriya was a Senior Data Engineer on the SAP platform from March 2021 to December 2023. She built Python, PySpark and SQL pipelines for high-volume order, shipment and freight data across SAP SD, TM and S/4HANA, saving about 30 hours of manual work a week. She built data quality checks that caught missing keys, duplicates and failed transactions before they reached reports, led the response to P1 and P2 data incidents with client stakeholders, and led 8 to 10 team members on selected delivery work.",
+        "action": {
+          "section": "experience"
+        },
+        "next": [
+          "Has she led a team?",
+          "How does she handle data quality?",
+          "Does she know PySpark and Databricks?"
+        ]
+      },
+      {
+        "id": "leadership",
+        "weight": 3,
+        "terms": [
+          "lead",
+          "led",
+          "leader",
+          "leadership",
+          "manage",
+          "managed",
+          "manager",
+          "management",
+          "team",
+          "mentor",
+          "stakeholders",
+          "stakeholder",
+          "communication"
+        ],
+        "answer": "Yes. At Infosys she led 8 to 10 team members on selected delivery work and led the response to P1 and P2 data incidents with client stakeholders. At Top Marble & Granite she explains the numbers to owners and sales staff who are not technical.",
+        "next": [
+          "Tell me about her time at Infosys",
+          "How does she handle data quality?",
+          "What is her current role?"
+        ]
+      },
+      {
+        "id": "impact",
+        "weight": 3,
+        "terms": [
+          "impact",
+          "results",
+          "result",
+          "achievements",
+          "achievement",
+          "accomplishments",
+          "metrics",
+          "numbers",
+          "outcomes",
+          "proud",
+          "biggest"
+        ],
+        "answer": "Two results she can point to: at Infosys her pipelines saved about 30 hours of manual work a week, and at Top Marble & Granite her Power BI dashboards are used by leadership to plan during a period of 33% revenue growth.",
+        "next": [
+          "Tell me about her time at Infosys",
+          "What did she do at Top Marble & Granite?",
+          "Which projects can I try?"
+        ]
+      },
+      {
+        "id": "projects",
+        "terms": [
+          "projects",
+          "project",
+          "portfolio",
+          "demos",
+          "demo",
+          "built",
+          "build",
+          "work samples",
+          "samples",
+          "try",
+          "showcase"
+        ],
+        "answer": "{projectList} Each one has a demo that runs in your browser. Ask me about any of them.",
+        "action": {
+          "section": "projects"
+        },
+        "next": [
+          "Show me the fraud project",
+          "Tell me about Mindcube",
+          "Tell me about the clinical question answering project"
+        ]
+      },
+      {
+        "id": "skills",
+        "terms": [
+          "skills",
+          "skill",
+          "stack",
+          "tools",
+          "tool",
+          "technologies",
+          "technology",
+          "tech",
+          "toolkit",
+          "tech stack",
+          "good at",
+          "expertise",
+          "top skills"
+        ],
+        "answer": "Her core tools are SQL, Python and PySpark for pipelines; Snowflake, Databricks, BigQuery, PostgreSQL and AWS S3 for storage; Power BI and DAX for reporting; and RAG, embeddings, pgvector and FAISS for AI search. The Skills section lists all of them by group.",
+        "action": {
+          "section": "skills"
+        },
+        "next": [
+          "Does she have Snowflake experience?",
+          "What AI work has she done?",
+          "How strong is her SQL?"
+        ]
+      },
+      {
+        "id": "snowflake",
+        "weight": 4,
+        "terms": [
+          "snowflake",
+          "warehouse",
+          "data warehouse",
+          "warehousing",
+          "dimensional",
+          "dimensional modeling",
+          "data modeling",
+          "data model",
+          "star schema"
+        ],
+        "answer": "Yes. At Top Marble & Granite she owns the SQL pipelines and dimensional models in Snowflake that combine sales, inventory and procurement data and replaced manual spreadsheet reporting.",
+        "next": [
+          "What Power BI work has she done?",
+          "How strong is her SQL?",
+          "Has she used dbt?"
+        ]
+      },
+      {
+        "id": "databricks",
+        "weight": 4,
+        "terms": [
+          "databricks",
+          "spark",
+          "pyspark",
+          "big data",
+          "distributed"
+        ],
+        "answer": "PySpark is one of her core tools. At Infosys she built Python, PySpark and SQL pipelines for high-volume order, shipment and freight data. Databricks is on her skills list, and her fraud detection course project was designed on Databricks and PySpark.",
+        "next": [
+          "Show me the fraud project",
+          "Tell me about her time at Infosys",
+          "Which cloud platforms has she used?"
+        ]
+      },
+      {
+        "id": "cloud",
+        "weight": 4,
+        "terms": [
+          "cloud",
+          "cloud platform",
+          "cloud platforms",
+          "aws",
+          "s3",
+          "amazon",
+          "azure",
+          "gcp",
+          "google cloud",
+          "bigquery",
+          "redshift",
+          "docker",
+          "containers",
+          "supabase",
+          "vercel"
+        ],
+        "answer": "Her cloud work is on AWS S3, with Snowflake, Databricks and BigQuery as her cloud data platforms. She also uses Supabase, Vercel, Docker and PostgreSQL. If a cloud service is not in that list, she does not claim it.",
+        "next": [
+          "Does she have Snowflake experience?",
+          "Does she know PySpark and Databricks?",
+          "What are her top skills?"
+        ]
+      },
+      {
+        "id": "python",
+        "weight": 4,
+        "terms": [
+          "python",
+          "pandas",
+          "programming",
+          "programming language",
+          "programming languages",
+          "languages",
+          "language",
+          "coding",
+          "code in",
+          "java",
+          "c++",
+          "typescript",
+          "javascript",
+          "scala",
+          "r",
+          "numpy"
+        ],
+        "answer": "Python is her main language, with pandas, NumPy and PySpark. She built Python pipelines at Infosys and uses Python with FastAPI, Streamlit and scikit-learn in her projects. Her other languages are SQL, R and DAX. If a language is not in that list, she does not claim it.",
+        "next": [
+          "How strong is her SQL?",
+          "Does she know PySpark and Databricks?",
+          "Which projects can I try?"
+        ]
+      },
+      {
+        "id": "sql",
+        "weight": 4,
+        "terms": [
+          "sql",
+          "query",
+          "queries",
+          "cte",
+          "ctes",
+          "window function",
+          "window functions",
+          "database",
+          "databases",
+          "postgres",
+          "postgresql",
+          "rdbms"
+        ],
+        "answer": "SQL is a daily tool for her, including CTEs and window functions. She owns SQL pipelines and dimensional models in Snowflake at Top Marble & Granite, built SQL pipelines at Infosys, and uses PostgreSQL in her projects. There is a live SQL box in the Skills section if you want to run a query yourself.",
+        "action": {
+          "section": "skills"
+        },
+        "next": [
+          "Does she have Snowflake experience?",
+          "How does she handle data quality?",
+          "Does she know Python?"
+        ]
+      },
+      {
+        "id": "powerbi",
+        "weight": 4,
+        "terms": [
+          "power bi",
+          "powerbi",
+          "bi",
+          "dax",
+          "dashboard",
+          "dashboards",
+          "visualization",
+          "visualisation",
+          "reporting",
+          "reports",
+          "kpi",
+          "kpis",
+          "tableau",
+          "looker",
+          "excel",
+          "vba",
+          "excel vba",
+          "spreadsheet",
+          "spreadsheets"
+        ],
+        "answer": "Power BI is the reporting tool she uses, with DAX. At Top Marble & Granite she delivers Power BI dashboards on revenue, margins and inventory that leadership uses to plan during a period of 33% revenue growth. She also defines KPIs, reports to stakeholders who are not technical, and automates Excel work with VBA.",
+        "next": [
+          "Does she have Snowflake experience?",
+          "What did she do at Top Marble & Granite?",
+          "What are her top skills?"
+        ]
+      },
+      {
+        "id": "ai",
+        "weight": 4,
+        "terms": [
+          "ai",
+          "rag",
+          "llm",
+          "llms",
+          "gen ai",
+          "genai",
+          "generative",
+          "generative ai",
+          "embeddings",
+          "embedding",
+          "vector",
+          "vectors",
+          "pgvector",
+          "faiss",
+          "hugging face",
+          "huggingface",
+          "nlp",
+          "semantic search",
+          "search",
+          "retrieval",
+          "claude",
+          "openai",
+          "chatbot",
+          "agents",
+          "sbert",
+          "mcp",
+          "model context protocol"
+        ],
+        "answer": "Her applied AI work covers RAG, embeddings, pgvector, FAISS, Hugging Face, SBERT, MCP, LLM APIs and model evaluation. She built keyword search, semantic search and question answering in the Mindcube capstone, built retrieval for the Clinical Question Answering project, and evaluates frontier AI models at Handshake AI.",
+        "next": [
+          "Tell me about Mindcube",
+          "Tell me about the clinical question answering project",
+          "What does she do at Handshake AI?"
+        ]
+      },
+      {
+        "id": "ml",
+        "weight": 3,
+        "terms": [
+          "machine learning",
+          "ml",
+          "scikit-learn",
+          "scikit",
+          "sklearn",
+          "predictive",
+          "predictive modeling",
+          "regression",
+          "classification",
+          "models",
+          "modeling",
+          "data science",
+          "statistics"
+        ],
+        "answer": "She does predictive modeling with scikit-learn and R. Three projects show it: Fraud Detection (logistic regression, random forest and gradient boosting with class weights), IPL Match Outcome Prediction (logistic regression tested on later matches) and Abalone Age Prediction (regression with a clean train and test split).",
+        "action": {
+          "section": "projects"
+        },
+        "next": [
+          "Show me the fraud project",
+          "Tell me about the IPL project",
+          "Tell me about the abalone project"
+        ]
+      },
+      {
+        "id": "data-quality",
+        "weight": 4,
+        "terms": [
+          "data quality",
+          "quality",
+          "validation",
+          "reconciliation",
+          "monitoring",
+          "alerting",
+          "root cause",
+          "incident",
+          "incidents",
+          "p1",
+          "p2",
+          "on call",
+          "testing",
+          "broke",
+          "breaks",
+          "failures"
+        ],
+        "answer": "At Infosys she built data quality checks that caught missing keys, duplicates and failed transactions before they reached reports. She led the response to P1 and P2 data incidents with client stakeholders and set up monitoring for repeat failures. Her data quality skills are validation and reconciliation checks, monitoring and alerting, root cause analysis and incident response.",
+        "next": [
+          "Tell me about her time at Infosys",
+          "Has she used Airflow?",
+          "How strong is her SQL?"
+        ]
+      },
+      {
+        "id": "pipelines",
+        "weight": 3,
+        "terms": [
+          "pipeline",
+          "pipelines",
+          "etl",
+          "elt",
+          "data engineering",
+          "ingestion",
+          "incremental",
+          "incremental loads",
+          "api",
+          "apis",
+          "api integrations",
+          "integrations",
+          "fastapi",
+          "streamlit",
+          "git",
+          "nextjs",
+          "next js"
+        ],
+        "answer": "Pipelines are the core of her work. At Infosys she built Python, PySpark and SQL pipelines for high-volume SAP data, and at Top Marble & Granite she owns SQL pipelines in Snowflake. Her data engineering skills are ELT pipelines, API integrations, incremental loads, dimensional modeling and Git. For apps she uses FastAPI, Streamlit and Next.js.",
+        "next": [
+          "How does she handle data quality?",
+          "Has she used Airflow?",
+          "Has she used dbt?"
+        ]
+      },
+      {
+        "id": "airflow",
+        "weight": 5,
+        "terms": [
+          "airflow",
+          "orchestration",
+          "orchestrator",
+          "scheduler",
+          "scheduling",
+          "dag",
+          "dags",
+          "prefect",
+          "dagster"
+        ],
+        "answer": "Airflow is not a tool she lists. Her related work is building Python, PySpark and SQL pipelines at Infosys, with data quality checks, monitoring for repeat failures and incident response when a load broke.",
+        "next": [
+          "Has she used dbt?",
+          "How does she handle data quality?",
+          "Tell me about her time at Infosys"
+        ]
+      },
+      {
+        "id": "dbt",
+        "weight": 5,
+        "terms": [
+          "dbt",
+          "data build tool",
+          "transformation",
+          "transformations",
+          "analytics engineering"
+        ],
+        "answer": "dbt is not a tool she lists. Her related work is SQL transformation and dimensional modeling in Snowflake at Top Marble & Granite, plus ELT pipelines and incremental loads.",
+        "next": [
+          "Does she have Snowflake experience?",
+          "Has she used Airflow?",
+          "How strong is her SQL?"
+        ]
+      },
+      {
+        "id": "education",
+        "weight": 4,
+        "terms": [
+          "education",
+          "degree",
+          "degrees",
+          "master",
+          "masters",
+          "master's",
+          "ms",
+          "university",
+          "college",
+          "school",
+          "gmu",
+          "george mason",
+          "gpa",
+          "studied",
+          "study",
+          "bachelor",
+          "bachelors",
+          "graduate",
+          "graduated",
+          "graduation",
+          "srkr"
+        ],
+        "answer": "She has an M.S. in Data Analytics Engineering from George Mason University (January 2024 to December 2025, GPA 3.77) and a B.S. in Electronics and Communications Engineering from SRKR Engineering College (May 2020).",
+        "action": {
+          "section": "education"
+        },
+        "next": [
+          "Does she have any certifications?",
+          "What is her current role?",
+          "Tell me about Mindcube"
+        ]
+      },
+      {
+        "id": "certification",
+        "weight": 4,
+        "terms": [
+          "certification",
+          "certifications",
+          "certificate",
+          "certified",
+          "certificates",
+          "project management",
+          "pmp",
+          "coursera",
+          "courses"
+        ],
+        "answer": "She holds the Google Project Management certificate. The Education section links to it on Coursera.",
+        "action": {
+          "section": "education"
+        },
+        "next": [
+          "What is her education?",
+          "Has she led a team?",
+          "What are her top skills?"
+        ]
+      },
+      {
+        "id": "location",
+        "weight": 4,
+        "terms": [
+          "location",
+          "located",
+          "where",
+          "based",
+          "live",
+          "lives",
+          "living",
+          "city",
+          "state",
+          "virginia",
+          "aldie",
+          "dc",
+          "washington",
+          "time zone",
+          "timezone"
+        ],
+        "answer": "She is based in Aldie, Virginia. She is open to relocation, and to remote and hybrid roles.",
+        "next": [
+          "Is she open to relocation?",
+          "Can she work remotely?",
+          "When can she start?"
+        ]
+      },
+      {
+        "id": "relocation",
+        "weight": 5,
+        "terms": [
+          "relocate",
+          "relocation",
+          "relocating",
+          "relocated",
+          "move",
+          "moving",
+          "willing to move",
+          "onsite",
+          "on-site",
+          "on site",
+          "in office",
+          "in person",
+          "commute",
+          "travel"
+        ],
+        "answer": "Yes. She is based in Aldie, Virginia and is open to relocation.",
+        "next": [
+          "Can she work remotely?",
+          "When can she start?",
+          "How do I contact her?"
+        ]
+      },
+      {
+        "id": "remote",
+        "weight": 5,
+        "terms": [
+          "remote",
+          "remotely",
+          "hybrid",
+          "wfh",
+          "work from home",
+          "work arrangement"
+        ],
+        "answer": "Both. She is open to remote and hybrid roles, and to relocation.",
+        "next": [
+          "Is she open to relocation?",
+          "Where is she based?",
+          "When can she start?"
+        ]
+      },
+      {
+        "id": "start",
+        "weight": 5,
+        "terms": [
+          "start",
+          "start date",
+          "starting",
+          "available",
+          "availability",
+          "notice",
+          "notice period",
+          "join",
+          "joining",
+          "how soon",
+          "when can"
+        ],
+        "answer": "She can start within one week.",
+        "next": [
+          "Is she open to relocation?",
+          "Can she work remotely?",
+          "How do I contact her?"
+        ]
+      },
+      {
+        "id": "github",
+        "weight": 5,
+        "terms": [
+          "github",
+          "repo",
+          "repos",
+          "repository",
+          "repositories",
+          "source code",
+          "source",
+          "open source",
+          "code samples"
+        ],
+        "answer": "Her GitHub is {github}. Each project on this page also links to its own code.",
+        "next": [
+          "Which projects can I try?",
+          "Can I see her resume?",
+          "How do I contact her?"
+        ]
+      },
+      {
+        "id": "resume",
+        "weight": 5,
+        "terms": [
+          "resume",
+          "résumé",
+          "cv",
+          "curriculum vitae",
+          "download",
+          "pdf"
+        ],
+        "answer": "Here is her resume: {resume}. It opens as a PDF in a new tab.",
+        "next": [
+          "How do I contact her?",
+          "What is her current role?",
+          "Where is she based?"
+        ]
+      },
+      {
+        "id": "contact",
+        "weight": 4,
+        "terms": [
+          "contact",
+          "email",
+          "e-mail",
+          "mail",
+          "reach",
+          "get in touch",
+          "touch",
+          "linkedin",
+          "phone",
+          "number",
+          "call",
+          "message",
+          "hire",
+          "hiring",
+          "interview",
+          "schedule",
+          "talk",
+          "connect"
+        ],
+        "answer": "Email is the fastest way to reach her: {email}. She is also on {linkedin}. Her phone number is on her resume.",
+        "action": {
+          "section": "contact"
+        },
+        "next": [
+          "Can I see her resume?",
+          "When can she start?",
+          "Is she open to relocation?"
+        ]
+      },
+      {
+        "id": "domains",
+        "weight": 3,
+        "terms": [
+          "industry",
+          "industries",
+          "domain",
+          "domains",
+          "sector",
+          "sectors",
+          "supply chain",
+          "logistics",
+          "sales",
+          "inventory",
+          "procurement",
+          "health"
+        ],
+        "answer": "Her experience is across SAP order, shipment and freight data, sales, inventory and procurement data, and public health data.",
+        "next": [
+          "Tell me about her time at Infosys",
+          "What did she do at Top Marble & Granite?",
+          "Tell me about Mindcube"
+        ]
+      },
+      {
+        "id": "meta",
+        "weight": 6,
+        "terms": [
+          "bot",
+          "robot",
+          "chatgpt",
+          "gpt",
+          "real person",
+          "human",
+          "are you",
+          "real ai",
+          "an ai",
+          "how do you work",
+          "who are you",
+          "what are you",
+          "what can you do",
+          "help",
+          "prewritten",
+          "generated"
+        ],
+        "answer": "I'm a small guide built into this portfolio. Every answer is prewritten from Sriya's resume and projects, and matched to your question by keywords. Nothing is generated, so I can't make things up. If I don't know, I will say so.",
+        "next": [
+          "Who is Sriya?",
+          "Which projects can I try?",
+          "How do I contact her?"
+        ]
+      },
+      {
+        "id": "hello",
+        "weight": 2,
+        "terms": [
+          "hi",
+          "hello",
+          "hey",
+          "good morning",
+          "good afternoon",
+          "good evening",
+          "greetings"
+        ],
+        "answer": "Hello. Ask me about Sriya's experience, skills or projects.",
+        "next": [
+          "Who is Sriya?",
+          "What is her current role?",
+          "Which projects can I try?"
+        ]
+      },
+      {
+        "id": "thanks",
+        "weight": 3,
+        "terms": [
+          "thanks",
+          "thank you",
+          "thank",
+          "great",
+          "awesome",
+          "cool",
+          "bye",
+          "goodbye"
+        ],
+        "answer": "You're welcome. If you would like to talk to Sriya, her email is {email}.",
+        "next": [
+          "Can I see her resume?",
+          "Which projects can I try?",
+          "How do I contact her?"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+/* Shared layout for the project demo pages. Uses the same tokens as the portfolio. */
+
+:root {
+  /* Chart marks. Stepped per theme so both pass the colour-vision checks. */
+  --chart-cool: #38a3da;
+  --chart-warm: #d48524;
+  --chart-grid: rgba(164, 182, 255, 0.16);
+}
+:root[data-theme="light"] {
+  --chart-cool: #0a5f93;
+  --chart-warm: #a84a05;
+  --chart-grid: rgba(20, 30, 70, 0.14);
+}
+
+body { min-height: 100vh; }
+
+.demo-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 8px var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.demo-header .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.demo-header .back span { font-family: var(--font-text); font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+.icon--moon { display: none; }
+[data-theme="light"] .icon--sun { display: none; }
+[data-theme="light"] .icon--moon { display: block; }
+
+.demo {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) var(--gutter) 64px;
+}
+.demo h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); margin: 0.15em 0 0.3em; }
+.demo .lede { max-width: 64ch; font-size: 1.08rem; color: var(--text); }
+.demo .notice { max-width: 64ch; margin-top: 14px; }
+
+.grid { display: grid; gap: 16px; margin-top: 28px; }
+.grid--2 { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+.grid--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stack { display: grid; gap: 16px; align-content: start; min-width: 0; }
+
+.card {
+  padding: clamp(16px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+  min-width: 0;
+}
+.card > h2 {
+  font-family: var(--font-text);
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.3;
+  margin-bottom: 0.3em;
+}
+.card .hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.field { display: grid; gap: 6px; font-size: 0.9rem; }
+.field > span, .field > label { color: var(--muted); font-size: 0.82rem; }
+select, input[type="text"], input[type="search"], textarea {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  color: var(--text);
+  max-width: 100%;
+}
+input[type="range"] { width: 100%; accent-color: var(--warm); min-height: 32px; }
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 0.92rem; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--warm); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.tile dt { font-size: 0.78rem; color: var(--muted); }
+.tile dd { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.15; }
+.tile small, .tile dd.tile__note { display: block; font-family: var(--font-text); font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+table.data th, table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.data th { font-size: 0.78rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill--alert { border-color: var(--danger); color: var(--danger); }
+.pill--ok { color: var(--muted); }
+.pill--warm { border-color: var(--warm); color: var(--warm); }
+
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--muted); font-family: var(--font-text); font-size: 11px; }
+.chart .axis { stroke: var(--line-strong); stroke-width: 1; }
+.chart .gridline { stroke: var(--chart-grid); stroke-width: 1; }
+.chart-tip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface-solid);
+  box-shadow: var(--shadow);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.chart-tip[hidden] { display: none; }
+
+details.table-view { margin-top: 10px; font-size: 0.88rem; }
+details.table-view summary { cursor: pointer; min-height: 32px; color: var(--cool); }
+
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.notes h2 { font-family: var(--font-text); font-size: 1.05rem; font-weight: 650; letter-spacing: 0; margin-bottom: 0.5em; }
+.notes ul { display: grid; gap: 0.5em; }
+.notes li { position: relative; padding-left: 1.1em; font-size: 0.95rem; }
+.notes li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--cool); }
+
+.demo-foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.status-line { min-height: 1.4em; font-size: 0.9rem; color: var(--muted); }
+.status-line.is-error { color: var(--danger); }
+code { font-family: var(--font-mono); font-size: 0.9em; }
+mark { background: color-mix(in srgb, var(--warm) 34%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+@media (max-width: 860px) {
+  .grid--2, .grid--even, .notes { grid-template-columns: minmax(0, 1fr); }
+  .demo-header .back span { display: none; }
+}

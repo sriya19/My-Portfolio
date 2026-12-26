@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical Question Answering demo | Sriya Pothula</title>
+  <meta name="description" content="Ask a question about a made-up patient's notes and see the passage that answers it, with the supporting sentence highlighted. Every patient is invented. Not for medical use.">
+  <link rel="canonical" href="https://sriya19.github.io/My-Portfolio/demos/clinical-qa/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clinical Question Answering demo | Sriya Pothula">
+  <meta property="og:description" content="Ask a question about a made-up patient's notes and see the passage that answers it, with the supporting sentence highlighted. Every patient is invented. Not for medical use.">
+  <meta property="og:url" content="https://sriya19.github.io/My-Portfolio/demos/clinical-qa/">
+  <meta property="og:image" content="https://sriya19.github.io/My-Portfolio/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../shared/demo.css">
+  <link rel="stylesheet" href="clinical.css">
+  <script type="module" src="clinical.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
+  </svg>
+
+  <header class="demo-header">
+    <a class="back" href="../../#projects"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>Sriya Pothula <span>/ Projects</span></a>
+    <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to light theme">
+      <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+      <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+    </button>
+  </header>
+
+  <main class="demo">
+    <p class="kicker">Project demo</p>
+    <h1>Clinical Question Answering</h1>
+    <p class="lede">Choose a patient, ask a question, and see which passage of the notes answers it. The answer is always a sentence taken from the notes, never something written by a model.</p>
+    <p class="notice"><strong>Every patient and note here is made up.</strong> I wrote them for this demo. Not for medical use.</p>
+
+    <noscript><p class="notice">This demo needs JavaScript, because the search runs in your browser.</p></noscript>
+
+    <div class="grid grid--2">
+      <div class="stack">
+        <section class="card" aria-labelledby="askTitle">
+          <h2 id="askTitle">Ask about a patient</h2>
+          <div class="ask-row">
+            <label class="field"><span>Patient</span>
+              <select id="patient"></select>
+            </label>
+          </div>
+          <form id="askForm" class="ask-form">
+            <label class="field field--grow"><span>Your question</span>
+              <input type="text" id="question" autocomplete="off" maxlength="160" placeholder="For example: Does the patient have any allergies?">
+            </label>
+            <button type="submit" class="btn btn--primary">Ask</button>
+          </form>
+          <p class="hint" id="modeNote"></p>
+          <p class="suggest-label">Or try one of these</p>
+          <div class="chip-row" id="suggestions" role="group" aria-label="Suggested questions"></div>
+        </section>
+
+        <section class="card" aria-labelledby="answerTitle" aria-live="polite">
+          <h2 id="answerTitle">Answer</h2>
+          <div id="answer"><p class="hint">Pick a suggested question or type your own.</p></div>
+        </section>
+
+        <section class="card" aria-labelledby="passagesTitle">
+          <h2 id="passagesTitle">Ranked passages</h2>
+          <p class="hint">The three best matching sections of this patient's notes. The supporting sentence is highlighted.</p>
+          <ol id="passages" class="passages"></ol>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="modelTitle">
+          <h2 id="modelTitle">Search by meaning</h2>
+          <p class="hint" id="modelHint"></p>
+          <button type="button" class="btn btn--ghost btn--small" id="loadModel">Load the model</button>
+          <div class="progress" id="modelProgress" hidden><span></span></div>
+          <p class="status-line" id="modelStatus" role="status"></p>
+        </section>
+
+        <section class="card" aria-labelledby="notesTitle">
+          <h2 id="notesTitle">This patient's notes</h2>
+          <p class="hint" id="patientSummary"></p>
+          <div id="notes"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="card results" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle">How well does it work?</h2>
+      <p class="hint" id="resultsNote"></p>
+      <div class="table-wrap"><table class="data" id="resultsTable"></table></div>
+      <p class="hint" id="refuseNote" style="margin-top:12px"></p>
+    </section>
+
+    <div class="notes">
+      <section class="card">
+        <h2>How it works</h2>
+        <ul>
+          <li>The notes are split into sentences. Each sentence is turned into a vector together with its note title and section heading, so "Return if fever comes back" is understood as discharge advice.</li>
+          <li>Your question is turned into a vector the same way, and sentences are ranked by how close they are. A passage is one section of a note, and it scores as its best sentence.</li>
+          <li>The answer shown is the best sentence of the best passage. If the match is weak, the page says "not found in the notes" instead of guessing.</li>
+          <li>Suggested questions use vectors made in advance, so they work at once. For a question you type, the page uses keyword search until you load the embedding model.</li>
+          <li>The Python pipeline uses the same model through ONNX Runtime, with a FAISS index, and an evaluation script that produced the numbers above.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Limits</h2>
+        <ul>
+          <li>The notes are short and tidy. Real clinical notes are long, full of abbreviations and often contradict each other.</li>
+          <li>The right passage is not always first, and the "not found" rule also turns away some questions that do have an answer. The table above shows how often.</li>
+          <li>The system only finds and quotes text. It does not reason over several notes or work out anything that is not written down.</li>
+          <li>The original course project used all-MiniLM-L6-v2 with GPT-4 writing the answers. This rebuild has no language model. It uses a different small embedding model because it found the right passage more often on this question set.</li>
+          <li>I wrote both the notes and the questions, so the questions suit the notes better than real ones would.</li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="demo-foot">
+      <a class="btn btn--ghost" href="https://github.com/sriya19/clinical-qa-demo" target="_blank" rel="noopener">View the code</a>
+      <a class="btn btn--ghost" href="../../#projects">Back to the portfolio</a>
+    </p>
+  </main>
+</body>
+</html>

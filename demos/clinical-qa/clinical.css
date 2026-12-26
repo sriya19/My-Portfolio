@@ -1,0 +1,64 @@
+/* Clinical QA demo only. */
+
+.ask-row { margin-bottom: 12px; }
+.ask-row select { width: 100%; }
+.ask-form { display: flex; align-items: flex-end; gap: 10px; }
+.field--grow { flex: 1; min-width: 0; }
+.field--grow input { width: 100%; }
+.ask-form .btn { min-height: 44px; }
+#modeNote { margin: 10px 0 0; }
+/* Reserved so the page does not jump when the suggested questions arrive. */
+#modeNote { min-height: 2.9em; }
+#suggestions { min-height: 256px; align-content: start; }
+@media (max-width: 1100px) { #suggestions { min-height: 344px; } }
+@media (max-width: 860px) { #suggestions { min-height: 212px; } }
+@media (max-width: 600px) { #suggestions { min-height: 344px; } }
+@media (max-width: 480px) { #suggestions { min-height: 406px; } #modeNote { min-height: 4.4em; } }
+.suggest-label { margin: 14px 0 8px; font-size: 0.82rem; color: var(--muted); }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-row button {
+  min-height: 36px;
+  padding: 0.3em 0.9em;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.86rem;
+  text-align: left;
+  cursor: pointer;
+}
+.chip-row button:hover, .chip-row button[aria-pressed="true"] { border-color: var(--cool); color: var(--cool); }
+
+.answer__text { font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.35; margin-bottom: 8px; }
+.answer__source { color: var(--muted); font-size: 0.9rem; }
+.answer__check { margin-top: 10px; font-size: 0.9rem; }
+.answer--none .answer__text { color: var(--muted); }
+
+.passages { display: grid; gap: 12px; counter-reset: passage; }
+.passages li { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.passages li.is-weak { opacity: 0.75; }
+.passage__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-bottom: 6px; }
+.passage__head strong { font-size: 0.92rem; }
+.passage__score { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.passage__score i { display: block; width: 72px; height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.passage__score i b { display: block; height: 100%; background: var(--chart-cool); border-radius: 6px; }
+.passages p { font-size: 0.95rem; }
+
+.progress { height: 6px; margin-top: 12px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.progress[hidden] { display: none; }
+.progress span { display: block; height: 100%; width: 0; background: var(--warm); transition: width 0.2s linear; }
+#modelStatus { margin-top: 8px; }
+
+#notes details { border-top: 1px solid var(--line); padding: 10px 0; }
+#notes details:last-child { padding-bottom: 0; }
+#notes summary { cursor: pointer; min-height: 32px; font-weight: 600; font-size: 0.95rem; }
+#notes summary span { color: var(--muted); font-weight: 400; font-size: 0.85rem; margin-left: 8px; }
+#notes h3 { margin: 10px 0 2px; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+#notes p { font-size: 0.92rem; }
+#notes .is-answer { background: color-mix(in srgb, var(--warm) 30%, transparent); border-radius: 3px; }
+
+.results { margin-top: 16px; }
+
+@media (max-width: 520px) {
+  .ask-form { flex-direction: column; align-items: stretch; }
+}
